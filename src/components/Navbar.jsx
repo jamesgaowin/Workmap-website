@@ -31,10 +31,10 @@ const Navbar = () => {
     ];
 
     const socialLinks = [
-        { icon: <Facebook size={18} />, url: "https://www.facebook.com/groups/aimlink" },
-        { icon: <Linkedin size={18} />, url: "https://www.linkedin.com/company/app-aim-link/?viewAsMember=true" },
-        { icon: <Instagram size={18} />, url: "https://www.instagram.com/aim.link/" },
-        { icon: <MessageCircle size={18} />, url: "https://wa.me/qr/MXD7LEXHORRLK1" },
+        { icon: <img src="https://31701441.s21i.faiusr.com/4/ABUIABAEGAAg59u5xwYo4-6qnAQwyAE4yAE!60x60.png" alt="Facebook" style={{ width: '20px', height: '20px' }} />, url: "https://www.facebook.com/groups/aimlink" },
+        { icon: <img src="https://31701441.s21i.faiusr.com/4/ABUIABAEGAAg59u5xwYorLuqggYwyAE4yAE!60x60.png" alt="LinkedIn" style={{ width: '20px', height: '20px' }} />, url: "https://www.linkedin.com/company/app-aim-link/?viewAsMember=true" },
+        { icon: <img src="https://31701441.s21i.faiusr.com/4/ABUIABAEGAAg59u5xwYozKzIhQMwyAE4yAE!60x60.png" alt="Instagram" style={{ width: '20px', height: '20px' }} />, url: "https://www.instagram.com/aim.link/" },
+        { icon: <img src="https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgk-2ryAYo6afh_QUwyAE4yAE!60x60.png" alt="WhatsApp" style={{ width: '20px', height: '20px' }} />, url: "https://wa.me/qr/MXD7LEXHORRLK1" },
     ];
 
     return (

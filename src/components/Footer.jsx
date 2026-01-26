@@ -39,22 +39,22 @@ const Footer = () => {
                         <h4 style={{ color: 'var(--color-text)', marginBottom: '1.2rem', fontWeight: 600 }}>Connect</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
-                                <a href="https://www.facebook.com/groups/aimlink" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-muted)', transition: 'color 0.2s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#1877F2'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-muted)'}>
-                                    <Facebook size={20} />
+                                <a href="https://www.facebook.com/groups/aimlink" target="_blank" rel="noopener noreferrer" style={{ transition: 'opacity 0.2s', opacity: 0.8 }} onMouseEnter={(e) => e.currentTarget.style.opacity = '1'} onMouseLeave={(e) => e.currentTarget.style.opacity = '0.8'}>
+                                    <img src="https://31701441.s21i.faiusr.com/4/ABUIABAEGAAg59u5xwYo4-6qnAQwyAE4yAE!60x60.png" alt="Facebook" style={{ width: '24px', height: '24px' }} />
                                 </a>
-                                <a href="https://www.linkedin.com/company/app-aim-link/?viewAsMember=true" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-muted)', transition: 'color 0.2s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#0A66C2'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-muted)'}>
-                                    <Linkedin size={20} />
+                                <a href="https://www.linkedin.com/company/app-aim-link/?viewAsMember=true" target="_blank" rel="noopener noreferrer" style={{ transition: 'opacity 0.2s', opacity: 0.8 }} onMouseEnter={(e) => e.currentTarget.style.opacity = '1'} onMouseLeave={(e) => e.currentTarget.style.opacity = '0.8'}>
+                                    <img src="https://31701441.s21i.faiusr.com/4/ABUIABAEGAAg59u5xwYorLuqggYwyAE4yAE!60x60.png" alt="LinkedIn" style={{ width: '24px', height: '24px' }} />
                                 </a>
-                                <a href="https://www.instagram.com/aim.link/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-muted)', transition: 'color 0.2s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#E4405F'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-muted)'}>
-                                    <Instagram size={20} />
+                                <a href="https://www.instagram.com/aim.link/" target="_blank" rel="noopener noreferrer" style={{ transition: 'opacity 0.2s', opacity: 0.8 }} onMouseEnter={(e) => e.currentTarget.style.opacity = '1'} onMouseLeave={(e) => e.currentTarget.style.opacity = '0.8'}>
+                                    <img src="https://31701441.s21i.faiusr.com/4/ABUIABAEGAAg59u5xwYozKzIhQMwyAE4yAE!60x60.png" alt="Instagram" style={{ width: '24px', height: '24px' }} />
                                 </a>
                             </div>
                             <div style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                                 <p>Email: <a href="mailto:support@aim.link" style={{ color: 'inherit' }}>support@aim.link</a></p>
                                 <p style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                                     WhatsApp:
-                                    <a href="https://wa.me/qr/MXD7LEXHORRLK1" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
-                                        <MessageCircle size={16} style={{ color: '#25D366' }} />
+                                    <a href="https://wa.me/qr/MXD7LEXHORRLK1" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                                        <img src="https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgk-2ryAYo6afh_QUwyAE4yAE!60x60.png" alt="WhatsApp" style={{ width: '18px', height: '18px' }} />
                                         +1 431 728 2761
                                     </a>
                                 </p>

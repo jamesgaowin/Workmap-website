@@ -64,7 +64,7 @@ const Home = () => {
     return (
         <div style={{ overflowX: 'hidden' }}>
             <section style={{
-                paddingTop: '5rem',
+                paddingTop: '10rem',
                 paddingBottom: '3rem',
                 position: 'relative',
                 background: theme === 'dark' ? 'var(--color-bg)' : '#ffffff',
@@ -75,12 +75,12 @@ const Home = () => {
                 <div style={{ position: 'absolute', bottom: '10%', right: '5%', width: '400px', height: '400px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)', filter: 'blur(60px)', animation: 'float 10s ease-in-out infinite 2s', zIndex: 0 }} />
 
                 <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-                    <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}>
+                    <div style={{ textAlign: 'center', maxWidth: '1000px', margin: '0 auto' }}>
                         <motion.h1
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             style={{
-                                fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+                                fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
                                 fontWeight: 800,
                                 lineHeight: 1.15,
                                 marginBottom: '1.5rem',
@@ -102,7 +102,7 @@ const Home = () => {
                                 margin: '0 auto 2.5rem'
                             }}
                         >
-                            The all-in-one platform to make your project <span style={{ color: 'var(--color-text)', fontWeight: 700 }}>Efficient</span> and <span style={{ color: 'var(--color-text)', fontWeight: 700 }}>Profitable</span>.
+                            The all-in-one platform<br />to make your project <span style={{ color: 'var(--color-text)', fontWeight: 700 }}>Efficient</span> and <span style={{ color: 'var(--color-text)', fontWeight: 700 }}>Profitable</span>.
                         </motion.p>
 
                         <motion.div
@@ -135,29 +135,44 @@ const Home = () => {
                             >
                                 Trusted by teams in
                             </motion.p>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1.25rem', maxWidth: '900px', margin: '0 auto' }}>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    flexWrap: 'nowrap', // Forced single line
+                                    justifyContent: 'center',
+                                    gap: '0.5rem', // Reduced gap further
+                                    maxWidth: '1200px',
+                                    margin: '0 auto',
+                                    padding: '0 1rem',
+                                    overflowX: 'visible' // Ensure no scrollbars hide content if possible, flex will shrink items
+                                }}
+                            >
                                 {industries.map((industry, i) => (
                                     <motion.div
                                         key={i}
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: 0.7 + (0.08 * i), duration: 0.5 }}
+                                        transition={{ delay: 0.7 + (0.05 * i), duration: 0.5 }}
                                         whileHover={{ y: -5, scale: 1.05 }}
                                         className="glass"
                                         style={{
-                                            padding: '1rem 0.75rem',
-                                            borderRadius: '0.875rem',
+                                            flex: '1 1 0px', // Flex items to share space equally
+                                            minWidth: '130px', // Prevent becoming too small
+                                            maxWidth: '170px', // Cap width
+                                            padding: '1rem 0.25rem', // Compact padding
+                                            borderRadius: '1rem',
                                             textAlign: 'center',
                                             display: 'flex',
                                             flexDirection: 'column',
                                             alignItems: 'center',
-                                            gap: '0.6rem',
+                                            gap: '0.75rem',
                                             transition: 'all 0.3s ease'
                                         }}
                                     >
-                                        <img src={industry.icon} alt={industry.name} style={{ width: '24px', height: '24px' }} />
-                                        <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted)', lineHeight: 1.3 }}>{industry.name}</div>
+                                        <img src={industry.icon} alt={industry.name} style={{ width: '40px', height: '40px' }} />
+                                        <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-muted)', lineHeight: 1.2 }}>{industry.name}</div>
                                     </motion.div>
+
                                 ))}
                             </div>
                         </div>
@@ -166,42 +181,54 @@ const Home = () => {
                             <motion.div
                                 initial={{ opacity: 0, y: 40 }}
                                 animate={{ opacity: 1, y: 0, transition: { delay: 0.8, duration: 0.8 } }}
+
                                 style={{ position: 'relative', width: '100%', maxWidth: '1100px', margin: '0 auto' }}
                             >
-                                <img
-                                    src={HeroBg}
-                                    alt="Aimlink Platform Flow"
-                                    style={{ width: '100%', height: 'auto', borderRadius: '1rem', boxShadow: '0 20px 60px rgba(0,0,0,0.15)', display: 'block' }}
-                                />
+                                {/* Background - Flow Network (Shrunk & Blurred) */}
+                                <div style={{ display: 'flex', justifyContent: 'center' }}>
+                                    <img
+                                        src={HeroBg}
+                                        alt=""
+                                        style={{
+                                            width: '70%',
+                                            height: 'auto',
+                                            borderRadius: '1rem',
+                                            opacity: 0.5,
+                                            boxShadow: '0 20px 60px rgba(0,0,0,0.1)'
+                                        }}
+                                    />
+                                </div>
+
+                                {/* Foreground - Mind Map (Original Size & Tilted) */}
                                 <div
                                     className="desktop-only"
                                     style={{
                                         position: 'absolute',
-                                        top: '15%',
-                                        right: '-5%',
+                                        top: '20%',
+                                        right: '10%',
                                         width: '45%',
                                         zIndex: 2,
-                                        transform: 'rotate(2deg)',
-                                        filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.2))'
+                                        transform: 'rotate(6deg)',
+                                        filter: 'drop-shadow(0 30px 60px rgba(0,0,0,0.3))'
                                     }}
                                 >
                                     <motion.img
-                                        initial={{ opacity: 0, x: 20, rotate: 0 }}
-                                        animate={{ opacity: 1, x: 0, rotate: 2 }}
-                                        transition={{ delay: 1.2, duration: 0.6 }}
+                                        initial={{ opacity: 0, scale: 0.8, rotate: 0 }}
+                                        animate={{ opacity: 1, scale: 1, rotate: 6 }}
+                                        transition={{ delay: 1.0, duration: 0.6 }}
                                         src={HeroFg}
                                         alt="Mind Map Overlay"
-                                        style={{ width: '100%', height: 'auto' }}
+                                        style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
                                     />
                                 </div>
                             </motion.div>
                         </div>
                     </div>
                 </div>
-            </section>
+            </section >
 
             {/* Why Choose Section - Updated with accurate icons */}
-            <motion.section
+            < motion.section
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -214,77 +241,135 @@ const Home = () => {
                         <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem' }}>Trusted by 2,000+ teams worldwide</p>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', maxWidth: '1400px', margin: '0 auto' }}>
-                        {[
-                            {
-                                color: '#818cf8',
-                                t: "AI Insights",
-                                desc: "Leverage AI-driven insights to predict project bottlenecks, optimize resource allocation, and make data-backed decisions that keep your team ahead.",
-                                img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgrtucvQYohZCM9AI.svg"
-                            },
-                            {
-                                color: '#2dd4bf',
-                                t: "Dynamic Tools",
-                                desc: "From mind maps to Gantt charts, switch between views seamlessly. Our adaptive tools grow with your project's complexity and team's needs.",
-                                img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgrducvQYo6LGjgAM.svg"
-                            },
-                            {
-                                color: '#f472b6',
-                                t: "SME Focus",
-                                desc: "Built specifically for small and medium enterprises. Get enterprise-grade features without the enterprise-level complexity or cost.",
-                                img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgs9ucvQYoiPD5zQE.svg"
-                            },
-                            {
-                                color: '#fb923c',
-                                t: "Global Collaboration",
-                                desc: "Connect teams across time zones with real-time updates, multi-language support, and cloud-based accessibility from anywhere in the world.",
-                                img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgrtucvQYo9vzLywU.svg"
-                            },
-                            {
-                                color: '#4ade80',
-                                t: "Custom Integrations",
-                                desc: "Seamlessly integrate with your existing tools. Connect with Slack, Microsoft Teams, Google Workspace, and hundreds of other platforms.",
-                                img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgr9ucvQYowcDgkQc.svg"
-                            }
-                        ].map((card, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, margin: "-50px" }}
-                                transition={{ delay: i * 0.1, duration: 0.5 }}
-                                whileHover={{ scale: 1.02, y: -8 }}
-                                className="glass"
-                                style={{
-                                    borderRadius: '1.5rem',
-                                    padding: '2rem',
-                                    textAlign: 'left',
-                                    background: `linear-gradient(135deg, ${card.color}08 0%, transparent 100%)`,
-                                    border: `1px solid ${card.color}30`,
-                                    cursor: 'pointer',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '1.5rem'
-                                }}
-                            >
-                                <div style={{
-                                    width: '80px',
-                                    height: '80px',
-                                    borderRadius: '1rem',
-                                    background: `${card.color}15`,
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    padding: '1rem'
-                                }}>
-                                    <img src={card.img} alt={card.t} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-                                </div>
-                                <div>
-                                    <h3 style={{ fontSize: '1.5rem', fontWeight: 700, color: card.color, marginBottom: '0.75rem' }}>{card.t}</h3>
-                                    <p style={{ fontSize: '0.95rem', lineHeight: '1.6', color: 'var(--color-text-muted)', margin: 0 }}>{card.desc}</p>
-                                </div>
-                            </motion.div>
-                        ))}
+                    {/* Scrolling Marquee Container */}
+                    <div style={{
+                        position: 'relative',
+                        width: '100%',
+                        overflow: 'hidden',
+                        maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
+                        WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
+                        padding: '1rem 0'
+                    }}>
+                        <motion.div
+                            animate={{ x: ["0%", "-50%"] }}
+                            transition={{
+                                repeat: Infinity,
+                                ease: "linear",
+                                duration: 30,
+                            }}
+                            style={{
+                                display: 'flex',
+                                gap: '2rem',
+                                width: 'max-content',
+                                paddingLeft: '2rem' // Initial offset
+                            }}
+                        >
+                            {[...Array(2)].map((_, setIndex) => (
+                                <React.Fragment key={setIndex}>
+                                    {[
+                                        {
+                                            color: '#818cf8',
+                                            title: "AI Insights",
+                                            desc: "Smarter Planning, Better Results",
+                                            longDesc: "Leverage predictive analytics to anticipate risks and optimize resource allocation automatically.",
+                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgrtucvQYohZCM9AI.svg"
+                                        },
+                                        {
+                                            color: '#2dd4bf',
+                                            title: "Dynamic Tools",
+                                            desc: "Visualize and Execute Seamlessly",
+                                            longDesc: "Switch between Mind Map, Gantt, and Kanban views instantly to suit your workflow preference.",
+                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgrducvQYo6LGjgAM.svg"
+                                        },
+                                        {
+                                            color: '#f472b6',
+                                            title: "SME Focus",
+                                            desc: "Tailored for Your Industry",
+                                            longDesc: "Built-in templates and best practices designed to help startups and SMEs scale operations effortlessly.",
+                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgs9ucvQYoiPD5zQE.svg"
+                                        },
+                                        {
+                                            color: '#fb923c',
+                                            title: "Global Collaboration",
+                                            desc: "Break Language Barriers",
+                                            longDesc: "Break down communication barriers with real-time translation and multi-timezone scheduling.",
+                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgrtucvQYo9vzLywU.svg"
+                                        },
+                                        {
+                                            color: '#4ade80',
+                                            title: "Custom Integrations",
+                                            desc: "Flexible and Compatible",
+                                            longDesc: "Seamlessly connect with your existing tech stack through our robust API and native integrators.",
+                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgr9ucvQYowcDgkQc.svg"
+                                        },
+                                        {
+                                            color: '#60a5fa',
+                                            title: "Enterprise Security",
+                                            desc: "Your Data, Fully Protected",
+                                            longDesc: "SOC2 Type II certified with end-to-end encryption to ensure your data remains completely secure.",
+                                            icon: Shield
+                                        }
+                                    ].map((card, i) => (
+                                        <motion.div
+                                            key={`${setIndex}-${i}`}
+                                            className="glass"
+                                            whileHover="hover"
+                                            initial="rest"
+                                            animate="rest"
+                                            style={{
+                                                width: '280px', // Compacted from 350px
+                                                flexShrink: 0,
+                                                borderRadius: '1.5rem',
+                                                padding: '1.5rem', // Reduced padding
+                                                textAlign: 'left',
+                                                background: `linear-gradient(135deg, ${card.color}08 0%, transparent 100%)`,
+                                                border: `1px solid ${card.color}30`,
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                gap: '1rem',
+                                                cursor: 'pointer',
+                                                position: 'relative',
+                                                overflow: 'hidden'
+                                            }}
+                                        >
+                                            <div style={{
+                                                width: '50px', // Slightly smaller icon container
+                                                height: '50px',
+                                                borderRadius: '1rem',
+                                                background: `${card.color}15`,
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                color: card.color
+                                            }}>
+                                                {card.img ? (
+                                                    <img src={card.img} alt={card.title} style={{ width: '60%', height: '60%', objectFit: 'contain' }} />
+                                                ) : (
+                                                    <card.icon size={28} />
+                                                )}
+                                            </div>
+                                            <div>
+                                                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: card.color, marginBottom: '0.25rem' }}>{card.title}</h3>
+                                                <p style={{ fontSize: '0.9rem', lineHeight: '1.4', color: 'var(--color-text-muted)', margin: 0 }}>{card.desc}</p>
+
+                                                {/* Hover Reveal Content */}
+                                                <motion.div
+                                                    variants={{
+                                                        rest: { height: 0, opacity: 0, marginTop: 0 },
+                                                        hover: { height: 'auto', opacity: 1, marginTop: '0.5rem' }
+                                                    }}
+                                                    transition={{ duration: 0.3 }}
+                                                >
+                                                    <p style={{ fontSize: '0.85rem', color: 'var(--color-text)', lineHeight: '1.5' }}>
+                                                        {card.longDesc}
+                                                    </p>
+                                                </motion.div>
+                                            </div>
+                                        </motion.div>
+                                    ))}
+                                </React.Fragment>
+                            ))}
+                        </motion.div>
                     </div>
 
                     {/* Trusted Partners Section */}
@@ -326,16 +411,16 @@ const Home = () => {
                         </motion.div>
                     </div>
                 </div>
-            </motion.section>
+            </motion.section >
 
             {/* Features Tabs Section */}
-            <motion.section
+            < motion.section
                 id="features"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6 }}
-                style={{ padding: '8rem 0', background: 'rgba(255,255,255,0.01)' }}
+                style={{ padding: '8rem 0', background: 'var(--color-bg)' }}
             >
                 <div className="container">
                     <div style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '700px', margin: '0 auto 4rem' }}>
@@ -356,9 +441,9 @@ const Home = () => {
                                     gap: '0.75rem',
                                     padding: '1rem 2rem',
                                     borderRadius: '50px',
-                                    background: activeTab === i ? 'linear-gradient(135deg, var(--color-primary) 0%, #818cf8 100%)' : 'rgba(255,255,255,0.05)',
+                                    background: activeTab === i ? 'linear-gradient(135deg, var(--color-primary) 0%, #818cf8 100%)' : 'var(--glass-bg)',
                                     color: activeTab === i ? 'white' : 'var(--color-text-muted)',
-                                    border: activeTab === i ? 'none' : '1px solid rgba(255,255,255,0.1)',
+                                    border: activeTab === i ? 'none' : '1px solid var(--color-border)',
                                     fontSize: '1rem',
                                     fontWeight: 600,
                                     cursor: 'pointer',
@@ -375,7 +460,7 @@ const Home = () => {
                     <div className="glass" style={{
                         padding: 'clamp(2rem, 4vw, 3.5rem)',
                         borderRadius: '2rem',
-                        border: '1px solid rgba(255,255,255,0.08)',
+                        border: '1px solid var(--glass-border)',
                         boxShadow: '0 30px 60px rgba(0,0,0,0.15)',
                         display: 'grid',
                         gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
@@ -416,16 +501,16 @@ const Home = () => {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.5 }}
-                            style={{ borderRadius: '1.5rem', overflow: 'hidden', boxShadow: '0 30px 60px rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)' }}
+                            style={{ borderRadius: '1.5rem', overflow: 'hidden', boxShadow: '0 30px 60px rgba(0,0,0,0.3)', border: '1px solid var(--glass-border)' }}
                         >
                             <video key={featureTabs[activeTab].video} src={featureTabs[activeTab].video} autoPlay muted loop playsInline style={{ width: '100%', display: 'block' }} />
                         </motion.div>
                     </div>
                 </div>
-            </motion.section>
+            </motion.section >
 
             {/* AI Integration Section */}
-            <motion.section
+            < motion.section
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -464,10 +549,155 @@ const Home = () => {
                         </div>
                     </div>
                 </div>
+            </motion.section >
+
+            {/* Trusted by Teams Worldwide Section */}
+            <motion.section
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6 }}
+                style={{ padding: '6rem 0', background: 'var(--color-bg)' }}
+            >
+                <div className="container">
+                    <div style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '800px', margin: '0 auto 4rem' }}>
+                        <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBottom: '1rem', fontWeight: 800 }}>Trusted by Teams Worldwide</h2>
+                        <p style={{ fontSize: '1.15rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>Empowering Teams to Deliver Better, Faster, and Smarter</p>
+                    </div>
+
+                    <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                        gap: '2rem'
+                    }}>
+                        {[
+                            {
+                                quote: "Aim.Link has completely transformed how we approach complex projects. The dynamic mind maps and customizable views help our team stay aligned and focused at every stage.",
+                                title: "Improve Project Clarity and Team Alignment",
+                                author: "Emily Chen",
+                                role: "Project Manager, Electronics Manufacturing",
+                                color: "#818cf8"
+                            },
+                            {
+                                quote: "Since adopting Aim.Link, we've cut down on repetitive tasks by automating project workflows. Our team can now concentrate on product innovation rather than administrative work.",
+                                title: "Boost Efficiency with Automation",
+                                author: "David Lee",
+                                role: "R&D Manager, Industrial Machinery",
+                                color: "#fb923c"
+                            },
+                            {
+                                quote: "With Aim.Link’s real-time dashboards and AI-driven insights, we’ve accelerated our product development cycles and reduced project delays significantly.",
+                                title: "Deliver Projects Faster and Smarter",
+                                author: "Sophia Martinez",
+                                role: "Operations Director, Medical Devices",
+                                color: "#34d399"
+                            }
+                        ].map((testimonial, i) => (
+                            <motion.div
+                                key={i}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: i * 0.1, duration: 0.5 }}
+                                className="glass"
+                                style={{
+                                    padding: '2.5rem',
+                                    borderRadius: '1.5rem',
+                                    border: `1px solid ${testimonial.color}30`,
+                                    background: `linear-gradient(145deg, ${testimonial.color}05 0%, transparent 100%)`,
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    justifyContent: 'space-between',
+                                    height: '100%'
+                                }}
+                            >
+                                <div>
+                                    <h4 style={{ fontSize: '1.25rem', color: testimonial.color, marginBottom: '1rem', lineHeight: 1.4 }}>{testimonial.title}</h4>
+                                    <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', lineHeight: 1.7, fontStyle: 'italic', marginBottom: '2rem' }}>
+                                        "{testimonial.quote}"
+                                    </p>
+                                </div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: testimonial.color, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '1.2rem' }}>
+                                        {testimonial.author.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <div style={{ fontWeight: 700, fontSize: '1rem' }}>{testimonial.author}</div>
+                                        <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{testimonial.role}</div>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </motion.section>
+
+            {/* Powerful and Affordable Project Section */}
+            <motion.section
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6 }}
+                style={{ padding: '6rem 0', background: 'var(--color-surface)' }}
+            >
+                <div className="container">
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '4rem', alignItems: 'center' }}>
+                        <div>
+                            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', marginBottom: '1.5rem', lineHeight: 1.1, fontWeight: 800 }}>
+                                Powerful and Affordable<br />
+                                Project Management<br />
+                                <span className="text-gradient">for Every Team</span>
+                            </h2>
+                            <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
+                                Aim.Link empowers teams of all sizes to simplify workflows, collaborate seamlessly, and tackle even the most complex projects—all at an affordable price. Unlock your team’s full potential with tools designed to grow with you.
+                            </p>
+                            <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
+                                Get Started
+                            </a>
+                        </div>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                            {[
+                                { title: "Flexible and Scalable", desc: "Built for Adaptability and Growth", icon: BarChart },
+                                { title: "Seamless Collaboration", desc: "Empower Smarter Teamwork Anywhere", icon: Users },
+                                { title: "Cost-Effective", desc: "Affordable Pricing, Premium Features", icon: Zap }, // Reusing Zap as a placeholder for value/cost
+                                { title: "Tailored Solutions", desc: "Custom Solutions for Your Business", icon: Shield }
+                            ].map((feature, i) => (
+                                <motion.div
+                                    key={i}
+                                    whileHover={{ y: -5 }}
+                                    className="glass"
+                                    style={{
+                                        padding: '2rem',
+                                        borderRadius: '1.5rem',
+                                        textAlign: 'left',
+                                        border: '1px solid var(--glass-border)'
+                                    }}
+                                >
+                                    <div style={{
+                                        width: '50px',
+                                        height: '50px',
+                                        borderRadius: '12px',
+                                        background: 'rgba(99,102,241,0.1)',
+                                        color: 'var(--color-primary)',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        marginBottom: '1.25rem'
+                                    }}>
+                                        <feature.icon size={24} />
+                                    </div>
+                                    <h4 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem', lineHeight: 1.3 }}>{feature.title}</h4>
+                                    <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>{feature.desc}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
             </motion.section>
 
             {/* Final CTA */}
-            <section style={{ padding: '8rem 0', position: 'relative', textAlign: 'center', background: 'var(--color-bg)' }}>
+            < section style={{ padding: '8rem 0', position: 'relative', textAlign: 'center', background: 'var(--color-bg)' }}>
                 <div className="container">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
@@ -486,8 +716,8 @@ const Home = () => {
                         </div>
                     </motion.div>
                 </div>
-            </section>
-        </div>
+            </section >
+        </div >
     );
 };
 
