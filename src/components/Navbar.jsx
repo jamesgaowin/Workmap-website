@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Command, Sun, Moon, Twitter, Linkedin, Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { Menu, X, Command, Sun, Moon, Link2, Twitter, Linkedin, Facebook, Instagram, MessageCircle, ChevronDown } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [activeDropdown, setActiveDropdown] = useState(null);
     const location = useLocation();
     const { theme, toggleTheme } = useTheme();
 
@@ -21,13 +22,22 @@ const Navbar = () => {
     // Close mobile menu when route changes
     useEffect(() => {
         setIsOpen(false);
+        setActiveDropdown(null);
     }, [location]);
 
     const navLinks = [
         { name: 'Product', path: '/' },
         { name: 'Pricing', path: '/pricing' },
         { name: 'Guide', path: 'https://help.aim.link', external: true },
-        { name: 'Service', path: '/service' },
+        {
+            name: 'Service',
+            path: '/service',
+            children: [
+                { name: 'Contact Us', path: '/contact' },
+                { name: 'Privacy Policy', path: 'https://help.aim.link/docs/Privacy-Policy', external: true },
+                { name: 'Terms of Service', path: 'https://help.aim.link/docs/Terms-of-Service', external: true }
+            ]
+        },
     ];
 
     const socialLinks = [
@@ -60,8 +70,116 @@ const Navbar = () => {
                 {/* Desktop Menu */}
                 <div className="desktop-menu" style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginRight: '0.5rem' }}>
-                        {navLinks.map((link) => (
-                            link.external ? (
+                        {navLinks.map((link) => {
+                            if (link.children) {
+                                return (
+                                    <div
+                                        key={link.name}
+                                        style={{ position: 'relative' }}
+                                        onMouseEnter={() => setActiveDropdown(link.name)}
+                                        onMouseLeave={() => setActiveDropdown(null)}
+                                    >
+                                        <button
+                                            style={{
+                                                background: 'none',
+                                                border: 'none',
+                                                fontSize: '0.9rem',
+                                                fontWeight: 600,
+                                                color: 'var(--color-text-muted)',
+                                                cursor: 'pointer',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                gap: '0.25rem',
+                                                padding: '0.5rem 0',
+                                                transition: 'color 0.2s'
+                                            }}
+                                            onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-primary)'}
+                                            onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-text-muted)'}
+                                        >
+                                            {link.name} <ChevronDown size={14} />
+                                        </button>
+
+                                        <AnimatePresence>
+                                            {activeDropdown === link.name && (
+                                                <motion.div
+                                                    initial={{ opacity: 0, y: 10 }}
+                                                    animate={{ opacity: 1, y: 0 }}
+                                                    exit={{ opacity: 0, y: 10 }}
+                                                    transition={{ duration: 0.2 }}
+                                                    style={{
+                                                        position: 'absolute',
+                                                        top: '100%',
+                                                        left: '50%',
+                                                        transform: 'translateX(-50%)',
+                                                        background: 'var(--color-surface)',
+                                                        border: '1px solid var(--glass-border)',
+                                                        borderRadius: '12px',
+                                                        padding: '0.5rem',
+                                                        minWidth: '180px',
+                                                        boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
+                                                        backdropFilter: 'blur(10px)',
+                                                        zIndex: 100
+                                                    }}
+                                                >
+                                                    {link.children.map((child) => (
+                                                        child.external ? (
+                                                            <a
+                                                                key={child.name}
+                                                                href={child.path}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                style={{
+                                                                    display: 'block',
+                                                                    padding: '0.75rem 1rem',
+                                                                    fontSize: '0.9rem',
+                                                                    color: 'var(--color-text)',
+                                                                    borderRadius: '8px',
+                                                                    transition: 'background 0.2s'
+                                                                }}
+                                                                onMouseEnter={(e) => {
+                                                                    e.currentTarget.style.background = 'var(--color-primary-light)';
+                                                                    e.currentTarget.style.color = 'var(--color-primary)';
+                                                                }}
+                                                                onMouseLeave={(e) => {
+                                                                    e.currentTarget.style.background = 'transparent';
+                                                                    e.currentTarget.style.color = 'var(--color-text)';
+                                                                }}
+                                                            >
+                                                                {child.name}
+                                                            </a>
+                                                        ) : (
+                                                            <Link
+                                                                key={child.name}
+                                                                to={child.path}
+                                                                style={{
+                                                                    display: 'block',
+                                                                    padding: '0.75rem 1rem',
+                                                                    fontSize: '0.9rem',
+                                                                    color: 'var(--color-text)',
+                                                                    borderRadius: '8px',
+                                                                    transition: 'background 0.2s'
+                                                                }}
+                                                                onMouseEnter={(e) => {
+                                                                    e.currentTarget.style.background = 'var(--color-primary-light)';
+                                                                    e.currentTarget.style.color = 'var(--color-primary)';
+                                                                }}
+                                                                onMouseLeave={(e) => {
+                                                                    e.currentTarget.style.background = 'transparent';
+                                                                    e.currentTarget.style.color = 'var(--color-text)';
+                                                                }}
+                                                            >
+                                                                {child.name}
+                                                            </Link>
+                                                        )
+                                                    ))}
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                );
+                            }
+
+                            return link.external ? (
                                 <a
                                     key={link.name}
                                     href={link.path}
@@ -97,8 +215,8 @@ const Navbar = () => {
                                 >
                                     {link.name}
                                 </Link>
-                            )
-                        ))}
+                            );
+                        })}
                     </div>
 
                     {/* Social Icons Container */}
@@ -202,8 +320,63 @@ const Navbar = () => {
                         className="mobile-nav-overlay"
                     >
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-                            {navLinks.map((link) => (
-                                link.external ? (
+                            {navLinks.map((link) => {
+                                if (link.children) {
+                                    return (
+                                        <div key={link.name} style={{ display: 'flex', flexDirection: 'column' }}>
+                                            <div style={{
+                                                fontSize: '1.5rem',
+                                                fontWeight: 600,
+                                                color: 'var(--color-text)',
+                                                padding: '1rem 0',
+                                                borderBottom: '1px solid var(--color-border)',
+                                                display: 'flex',
+                                                justifyContent: 'space-between',
+                                                alignItems: 'center'
+                                            }}>
+                                                {link.name}
+                                                <ChevronDown size={20} />
+                                            </div>
+                                            <div style={{ paddingLeft: '1rem', display: 'flex', flexDirection: 'column' }}>
+                                                {link.children.map(child => (
+                                                    child.external ? (
+                                                        <a
+                                                            key={child.name}
+                                                            href={child.path}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            style={{
+                                                                fontSize: '1.2rem',
+                                                                fontWeight: 500,
+                                                                color: 'var(--color-text-muted)',
+                                                                padding: '1rem 0',
+                                                                borderBottom: '1px solid var(--glass-border)'
+                                                            }}
+                                                        >
+                                                            {child.name}
+                                                        </a>
+                                                    ) : (
+                                                        <Link
+                                                            key={child.name}
+                                                            to={child.path}
+                                                            style={{
+                                                                fontSize: '1.2rem',
+                                                                fontWeight: 500,
+                                                                color: 'var(--color-text-muted)',
+                                                                padding: '1rem 0',
+                                                                borderBottom: '1px solid var(--glass-border)'
+                                                            }}
+                                                        >
+                                                            {child.name}
+                                                        </Link>
+                                                    )
+                                                ))}
+                                            </div>
+                                        </div>
+                                    );
+                                }
+
+                                return link.external ? (
                                     <a
                                         key={link.name}
                                         href={link.path}
@@ -234,7 +407,7 @@ const Navbar = () => {
                                         {link.name}
                                     </Link>
                                 )
-                            ))}
+                            })}
                         </div>
 
                         <div style={{ marginTop: 'auto' }}>

@@ -7,6 +7,7 @@ import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 import Service from './pages/Service';
 
+
 import { ThemeProvider } from './context/ThemeContext';
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/service" element={<Service />} />
+
             </Routes>
           </main>
           <Footer />
