@@ -16,7 +16,7 @@ const Service = () => {
                     </p>
                 </motion.div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem' }}>
+                <div className="grid-responsive">
                     <div className="card glass">
                         <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem' }}>Our Mission</h2>
                         <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.8 }}>

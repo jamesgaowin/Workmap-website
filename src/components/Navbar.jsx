@@ -325,17 +325,17 @@ const Navbar = () => {
                                     return (
                                         <div key={link.name} style={{ display: 'flex', flexDirection: 'column' }}>
                                             <div style={{
-                                                fontSize: '1.5rem',
+                                                fontSize: '1.25rem', // Reduced from 1.5rem
                                                 fontWeight: 600,
                                                 color: 'var(--color-text)',
-                                                padding: '1rem 0',
+                                                padding: '0.75rem 0', // Reduced padding
                                                 borderBottom: '1px solid var(--color-border)',
                                                 display: 'flex',
                                                 justifyContent: 'space-between',
                                                 alignItems: 'center'
                                             }}>
                                                 {link.name}
-                                                <ChevronDown size={20} />
+                                                <ChevronDown size={18} />
                                             </div>
                                             <div style={{ paddingLeft: '1rem', display: 'flex', flexDirection: 'column' }}>
                                                 {link.children.map(child => (
@@ -346,10 +346,10 @@ const Navbar = () => {
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                             style={{
-                                                                fontSize: '1.2rem',
+                                                                fontSize: '1rem', // Reduced from 1.2rem
                                                                 fontWeight: 500,
                                                                 color: 'var(--color-text-muted)',
-                                                                padding: '1rem 0',
+                                                                padding: '0.75rem 0',
                                                                 borderBottom: '1px solid var(--glass-border)'
                                                             }}
                                                         >
@@ -360,10 +360,10 @@ const Navbar = () => {
                                                             key={child.name}
                                                             to={child.path}
                                                             style={{
-                                                                fontSize: '1.2rem',
+                                                                fontSize: '1rem', // Reduced from 1.2rem
                                                                 fontWeight: 500,
                                                                 color: 'var(--color-text-muted)',
-                                                                padding: '1rem 0',
+                                                                padding: '0.75rem 0',
                                                                 borderBottom: '1px solid var(--glass-border)'
                                                             }}
                                                         >
@@ -383,10 +383,10 @@ const Navbar = () => {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         style={{
-                                            fontSize: '1.5rem',
+                                            fontSize: '1.25rem', // Reduced from 1.5rem
                                             fontWeight: 600,
                                             color: 'var(--color-text)',
-                                            padding: '1rem 0',
+                                            padding: '0.75rem 0',
                                             borderBottom: '1px solid var(--color-border)'
                                         }}
                                     >
@@ -397,10 +397,10 @@ const Navbar = () => {
                                         key={link.name}
                                         to={link.path}
                                         style={{
-                                            fontSize: '1.5rem',
+                                            fontSize: '1.25rem', // Reduced from 1.5rem
                                             fontWeight: 600,
                                             color: location.pathname === link.path ? 'var(--color-primary)' : 'var(--color-text)',
-                                            padding: '1rem 0',
+                                            padding: '0.75rem 0',
                                             borderBottom: '1px solid var(--color-border)'
                                         }}
                                     >

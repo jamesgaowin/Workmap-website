@@ -8,7 +8,7 @@ const Pricing = () => {
                 <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}>Simple, Transparent Pricing</h1>
                 <p style={{ fontSize: '1.2rem', color: 'var(--color-text-muted)', marginBottom: '4rem' }}>Choose the plan that's right for your team.</p>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', maxWidth: '1000px', margin: '0 auto' }}>
+                <div className="grid-responsive" style={{ gap: '2rem', maxWidth: '1000px', margin: '0 auto' }}>
                     {/* Basic Plan */}
                     <div className="card glass" style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
                         <h3 style={{ fontSize: '1.5rem' }}>Standard</h3>

@@ -8,6 +8,10 @@
   --radius-full: 9999px;
   --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
 
+  /* Spacing Variables */
+  --spacing-section: 6rem;
+  --spacing-grid: 4rem;
+
   /* Dark Mode Variables (Default) */
   --color-bg: #0f172a;
   --color-surface: #1e293b;
@@ -74,6 +78,21 @@ a {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Responsive Grid Utility */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-grid);
+  align-items: center;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: stretch;
 }
 
 /* Buttons */
@@ -145,8 +164,7 @@ a {
 
 /* Sections */
 section {
-  padding: 6rem 0;
-  /* Standardized spacing */
+  padding: var(--spacing-section) 0;
 }
 
 /* Utilities */
@@ -235,6 +253,11 @@ section {
 
 /* Mobile Styles */
 @media (max-width: 768px) {
+  :root {
+    --spacing-section: 3rem;
+    --spacing-grid: 2rem;
+  }
+
   .desktop-only {
     display: none !important;
   }
@@ -252,7 +275,7 @@ section {
   }
 
   .container {
-    padding: 0 1rem;
+    padding: 0 1.25rem;
   }
 
   h1 {
@@ -263,8 +286,35 @@ section {
     font-size: 1.75rem !important;
   }
 
-  section {
-    padding: 3rem 0 !important;
+  /* Prevent global horizontal scroll */
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* Grid Adjustments */
+  .grid-responsive {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Testimonial Vertical Stack - Fix for Mobile */
+  .testimonial-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 0;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Target specific children of testimonial-grid for sizing */
+  .testimonial-grid>* {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
   }
 
   /* Mobile Navigation */
@@ -276,10 +326,11 @@ section {
     bottom: 0;
     background: var(--color-bg);
     z-index: 999;
-    padding: 6rem 2rem 2rem;
+    padding: 6rem 1.5rem 2rem;
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    overflow-y: auto;
   }
 }
 
@@ -288,11 +339,40 @@ section {
   .container {
     max-width: 900px;
   }
+
+  .grid-responsive {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+  }
 }
 
 /* Large Desktop */
 @media (min-width: 1440px) {
   .container {
     max-width: 1400px;
+  }
+}
+
+/* Hero Mindmap Image Styling */
+.hero-mindmap-img {
+  position: absolute;
+  top: 20%;
+  right: 10%;
+  width: 45%;
+  transform: rotate(6deg);
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .hero-mindmap-img {
+    top: 60%;
+    /* Push down further */
+    left: 50%;
+    right: auto;
+    width: 60%;
+    /* Significantly smaller */
+    transform: translate(-50%, -50%) rotate(6deg);
+    opacity: 0.8;
+    /* Slightly fade to reduce visual clutter */
   }
 }

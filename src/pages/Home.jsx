@@ -80,7 +80,7 @@ const Home = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             style={{
-                                fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
+                                fontSize: 'clamp(2rem, 6vw, 4.5rem)', // Reduced min size
                                 fontWeight: 800,
                                 lineHeight: 1.15,
                                 marginBottom: '1.5rem',
@@ -94,7 +94,7 @@ const Home = () => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1, transition: { delay: 0.3 } }}
                             style={{
-                                fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+                                fontSize: 'clamp(0.9rem, 2vw, 1.25rem)', // Reduced min size
                                 color: 'var(--color-text-muted)',
                                 marginBottom: '2.5rem',
                                 lineHeight: 1.6,
@@ -162,20 +162,20 @@ const Home = () => {
                                         className="glass"
                                         style={{
                                             flex: '1 1 0px', // Flex items to share space equally
-                                            minWidth: '130px', // Prevent becoming too small
-                                            maxWidth: '170px', // Cap width
-                                            padding: '1rem 0.25rem', // Compact padding
+                                            minWidth: '120px', // Slightly wider to fit text
+                                            maxWidth: '160px', // Cap width
+                                            padding: '0.75rem 0.25rem', // Compact padding
                                             borderRadius: '1rem',
                                             textAlign: 'center',
                                             display: 'flex',
                                             flexDirection: 'column',
                                             alignItems: 'center',
-                                            gap: '0.75rem',
+                                            gap: '0.4rem', // Reduced gap
                                             transition: 'all 0.3s ease'
                                         }}
                                     >
-                                        <img src={industry.icon} alt={industry.name} style={{ width: '40px', height: '40px' }} />
-                                        <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-muted)', lineHeight: 1.2 }}>{industry.name}</div>
+                                        <img src={industry.icon} alt={industry.name} style={{ width: '30px', height: '30px' }} />
+                                        <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-text-muted)', lineHeight: 1.2 }}>{industry.name}</div>
                                     </motion.div>
 
                                 ))}
@@ -206,15 +206,11 @@ const Home = () => {
 
                                 {/* Foreground - Mind Map (Original Size & Tilted) */}
                                 <div
-                                    className="desktop-only"
+                                    className="hero-mindmap-img"
                                     style={{
-                                        position: 'absolute',
-                                        top: '20%',
-                                        right: '10%',
-                                        width: '45%',
                                         zIndex: 2,
-                                        transform: 'rotate(6deg)',
                                         filter: 'drop-shadow(0 30px 60px rgba(0,0,0,0.3))'
+                                        // Positioning handled by CSS class now
                                     }}
                                 >
                                     <motion.img
@@ -242,7 +238,7 @@ const Home = () => {
             >
                 <div className="container">
                     <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-                        <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Why Choose <span className="text-gradient">aim.link</span>?</h2>
+                        <h2 style={{ fontSize: 'clamp(1.75rem, 5vw, 2.5rem)', marginBottom: '1rem' }}>Why Choose <span className="text-gradient">aim.link</span>?</h2>
                         <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem' }}>Trusted by 2,000+ teams worldwide</p>
                     </div>
 
@@ -264,9 +260,9 @@ const Home = () => {
                             }}
                             style={{
                                 display: 'flex',
-                                gap: '2rem',
+                                gap: '1.5rem', // Reduced gap for mobile
                                 width: 'max-content',
-                                paddingLeft: '2rem' // Initial offset
+                                paddingLeft: '1rem' // Reduced offset
                             }}
                         >
                             {[...Array(2)].map((_, setIndex) => (
@@ -322,25 +318,25 @@ const Home = () => {
                                             initial="rest"
                                             animate="rest"
                                             style={{
-                                                width: '280px', // Compacted from 350px
+                                                width: '240px', // Reduced width for mobile
                                                 flexShrink: 0,
                                                 borderRadius: '1.5rem',
-                                                padding: '1.5rem', // Reduced padding
+                                                padding: '1.25rem', // Reduced padding
                                                 textAlign: 'left',
                                                 background: `linear-gradient(135deg, ${card.color}08 0%, transparent 100%)`,
                                                 border: `1px solid ${card.color}30`,
                                                 display: 'flex',
                                                 flexDirection: 'column',
-                                                gap: '1rem',
+                                                gap: '0.75rem', // Reduced gap
                                                 cursor: 'pointer',
                                                 position: 'relative',
                                                 overflow: 'hidden'
                                             }}
                                         >
                                             <div style={{
-                                                width: '50px', // Slightly smaller icon container
-                                                height: '50px',
-                                                borderRadius: '1rem',
+                                                width: '40px', // Smaller icon container
+                                                height: '40px',
+                                                borderRadius: '0.75rem',
                                                 background: `${card.color}15`,
                                                 display: 'flex',
                                                 alignItems: 'center',
@@ -350,12 +346,12 @@ const Home = () => {
                                                 {card.img ? (
                                                     <img src={card.img} alt={card.title} style={{ width: '60%', height: '60%', objectFit: 'contain' }} />
                                                 ) : (
-                                                    <card.icon size={28} />
+                                                    <card.icon size={24} />
                                                 )}
                                             </div>
                                             <div>
-                                                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: card.color, marginBottom: '0.25rem' }}>{card.title}</h3>
-                                                <p style={{ fontSize: '0.9rem', lineHeight: '1.4', color: 'var(--color-text-muted)', margin: 0 }}>{card.desc}</p>
+                                                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: card.color, marginBottom: '0.25rem' }}>{card.title}</h3>
+                                                <p style={{ fontSize: '0.8rem', lineHeight: '1.4', color: 'var(--color-text-muted)', margin: 0 }}>{card.desc}</p>
 
                                                 {/* Hover Reveal Content */}
                                                 <motion.div
@@ -365,7 +361,7 @@ const Home = () => {
                                                     }}
                                                     transition={{ duration: 0.3 }}
                                                 >
-                                                    <p style={{ fontSize: '0.85rem', color: 'var(--color-text)', lineHeight: '1.5' }}>
+                                                    <p style={{ fontSize: '0.75rem', color: 'var(--color-text)', lineHeight: '1.5' }}>
                                                         {card.longDesc}
                                                     </p>
                                                 </motion.div>
@@ -429,7 +425,7 @@ const Home = () => {
             >
                 <div className="container">
                     <div style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '700px', margin: '0 auto 4rem' }}>
-                        <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBottom: '1rem', fontWeight: 800 }}>All-in-One Platform</h2>
+                        <h2 style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', marginBottom: '1rem', fontWeight: 800 }}>All-in-One Platform</h2>
                         <p style={{ fontSize: '1.15rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>Simplify Complex Projects with Intuitive Tools</p>
                     </div>
 
@@ -462,14 +458,12 @@ const Home = () => {
                         ))}
                     </div>
 
-                    <div className="glass" style={{
-                        padding: 'clamp(2rem, 4vw, 3.5rem)',
+                    <div className="glass grid-responsive" style={{
+                        padding: 'clamp(1.5rem, 4vw, 3.5rem)', // Slightly reduced min padding
                         borderRadius: '2rem',
                         border: '1px solid var(--glass-border)',
                         boxShadow: '0 30px 60px rgba(0,0,0,0.15)',
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                        gap: '4rem',
+                        // display, gridTemplateColumns, gap handled by CSS class
                         alignItems: 'center'
                     }}>
                         <AnimatePresence mode="wait">
@@ -514,47 +508,7 @@ const Home = () => {
                 </div>
             </motion.section >
 
-            {/* AI Integration Section */}
-            < motion.section
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6 }}
-                style={{ padding: '6rem 0' }}
-            >
-                <div className="container">
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem', alignItems: 'center' }}>
-                        <div style={{ position: 'relative' }}>
-                            <div style={{ borderRadius: '1.5rem', overflow: 'hidden', border: '1px solid var(--color-border)', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
-                                <video src="https://31701441.s21i.faiusr.com/58/ABUIABA6GAAgkdycvQYo-dej5AQ.mp4" autoPlay muted loop playsInline style={{ width: '100%', display: 'block' }} />
-                            </div>
-                        </div>
-                        <div>
-                            <div style={{ display: 'inline-block', padding: '0.4rem 1rem', borderRadius: '50px', background: 'rgba(99,102,241,0.1)', color: 'var(--color-primary)', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.5rem' }}>AI Powered</div>
-                            <h2 style={{ fontSize: '2.75rem', marginBottom: '1.5rem', lineHeight: 1.1 }}>Smarter Decisions,<br />Faster Results</h2>
-                            <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-                                Leverage AI-driven insights to predict project bottlenecks and optimize resource allocation in real-time.
-                            </p>
-                            <div style={{ display: 'grid', gap: '2rem' }}>
-                                {[
-                                    { t: "Predictive Planning", d: "Adjust proactively with AI-based forecasting." },
-                                    { t: "Real-Time Tracking", d: "Track costs and budgets dynamically." }
-                                ].map((item, i) => (
-                                    <div key={i} style={{ display: 'flex', gap: '1.5rem' }}>
-                                        <div className="flex-center" style={{ width: '56px', height: '56px', borderRadius: '1rem', background: 'rgba(255,255,255,0.05)', color: 'var(--color-primary)' }}>
-                                            <Zap size={24} />
-                                        </div>
-                                        <div>
-                                            <h4 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>{item.t}</h4>
-                                            <p style={{ color: 'var(--color-text-muted)' }}>{item.d}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </motion.section >
+
 
             {/* Trusted by Teams Worldwide Section */}
             <motion.section
@@ -570,31 +524,27 @@ const Home = () => {
                         <p style={{ fontSize: '1.15rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>Empowering Teams to Deliver Better, Faster, and Smarter</p>
                     </div>
 
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                        gap: '2rem'
-                    }}>
+                    <div className="testimonial-grid">
                         {[
                             {
                                 quote: "Aim.Link has completely transformed how we approach complex projects. The dynamic mind maps and customizable views help our team stay aligned and focused at every stage.",
-                                title: "Improve Project Clarity and Team Alignment",
+                                title: "Improve Project Clarity",
                                 author: "Emily Chen",
-                                role: "Project Manager, Electronics Manufacturing",
+                                role: "Project Manager",
                                 color: "#818cf8"
                             },
                             {
-                                quote: "Since adopting Aim.Link, we've cut down on repetitive tasks by automating project workflows. Our team can now concentrate on product innovation rather than administrative work.",
-                                title: "Boost Efficiency with Automation",
+                                quote: "Since adopting Aim.Link, we've cut down on repetitive tasks by automating project workflows. Our team can now concentrate on innovation rather than admin work.",
+                                title: "Boost Efficiency",
                                 author: "David Lee",
-                                role: "R&D Manager, Industrial Machinery",
+                                role: "R&D Manager",
                                 color: "#fb923c"
                             },
                             {
                                 quote: "With Aim.Link’s real-time dashboards and AI-driven insights, we’ve accelerated our product development cycles and reduced project delays significantly.",
-                                title: "Deliver Projects Faster and Smarter",
+                                title: "Deliver Faster",
                                 author: "Sophia Martinez",
-                                role: "Operations Director, Medical Devices",
+                                role: "Operations Director",
                                 color: "#34d399"
                             }
                         ].map((testimonial, i) => (
@@ -604,38 +554,41 @@ const Home = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                                className="glass"
+                                className="glass testimonial-card"
                                 style={{
-                                    padding: '2.5rem',
-                                    borderRadius: '1.5rem',
+                                    borderRadius: '1rem', // Smaller radius
                                     border: `1px solid ${testimonial.color}30`,
                                     background: `linear-gradient(145deg, ${testimonial.color}05 0%, transparent 100%)`,
+                                    padding: '1.25rem', // Tight padding
                                     display: 'flex',
-                                    flexDirection: 'column',
-                                    justifyContent: 'space-between',
-                                    height: '100%'
+                                    flexDirection: 'column', // Stack vertically
+                                    gap: '0.75rem' // Tight gap
                                 }}
                             >
-                                <div>
-                                    <h4 style={{ fontSize: '1.25rem', color: testimonial.color, marginBottom: '1rem', lineHeight: 1.4 }}>{testimonial.title}</h4>
-                                    <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', lineHeight: 1.7, fontStyle: 'italic', marginBottom: '2rem' }}>
-                                        "{testimonial.quote}"
-                                    </p>
-                                </div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                                    <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: testimonial.color, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: '1.2rem' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                    <h4 style={{ fontSize: '1rem', color: testimonial.color, fontWeight: 700, lineHeight: 1.3, flex: 1 }}>{testimonial.title}</h4>
+                                    <div style={{
+                                        width: '32px', height: '32px', borderRadius: '50%',
+                                        background: testimonial.color, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                        color: 'white', fontWeight: 700, fontSize: '0.8rem', flexShrink: 0, marginLeft: '0.75rem'
+                                    }}>
                                         {testimonial.author.charAt(0)}
                                     </div>
-                                    <div>
-                                        <div style={{ fontWeight: 700, fontSize: '1rem' }}>{testimonial.author}</div>
-                                        <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{testimonial.role}</div>
-                                    </div>
+                                </div>
+
+                                <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.5, fontStyle: 'italic', margin: 0 }}>
+                                    "{testimonial.quote}"
+                                </p>
+
+                                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', fontSize: '0.75rem' }}>
+                                    <span style={{ fontWeight: 700, color: 'var(--color-text)' }}>{testimonial.author}</span>
+                                    <span style={{ color: 'var(--color-text-muted)' }}>• {testimonial.role}</span>
                                 </div>
                             </motion.div>
                         ))}
                     </div>
                 </div>
-            </motion.section>
+            </motion.section >
 
             {/* Powerful and Affordable Project Section */}
             <motion.section
@@ -646,7 +599,7 @@ const Home = () => {
                 style={{ padding: '6rem 0', background: 'var(--color-surface)' }}
             >
                 <div className="container">
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem', alignItems: 'center' }}>
+                    <div className="grid-responsive">
                         <div>
                             <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', marginBottom: '1.5rem', lineHeight: 1.1, fontWeight: 800 }}>
                                 Powerful and Affordable<br />
@@ -661,7 +614,7 @@ const Home = () => {
                             </a>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                        <div className="grid-responsive" style={{ gap: '1.5rem', alignItems: 'start' }}>
                             {[
                                 { title: "Flexible and Scalable", desc: "Built for Adaptability and Growth", icon: BarChart },
                                 { title: "Seamless Collaboration", desc: "Empower Smarter Teamwork Anywhere", icon: Users },
@@ -699,7 +652,7 @@ const Home = () => {
                         </div>
                     </div>
                 </div>
-            </motion.section>
+            </motion.section >
 
             {/* Final CTA */}
             < section style={{ padding: '8rem 0', position: 'relative', textAlign: 'center', background: 'var(--color-bg)' }}>
