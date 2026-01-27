@@ -71,8 +71,8 @@ const Home = () => {
                 overflow: 'hidden'
             }}>
                 {/* Background Decorative Elements */}
-                <div style={{ position: 'absolute', top: '10%', left: '5%', width: '300px', height: '300px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%)', filter: 'blur(60px)', animation: 'float 8s ease-in-out infinite', zIndex: 0 }} />
-                <div style={{ position: 'absolute', bottom: '10%', right: '5%', width: '400px', height: '400px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)', filter: 'blur(60px)', animation: 'float 10s ease-in-out infinite 2s', zIndex: 0 }} />
+                <div style={{ position: 'absolute', top: '10%', left: '5%', width: 'clamp(200px, 30vw, 300px)', height: 'clamp(200px, 30vw, 300px)', borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%)', filter: 'blur(60px)', animation: 'float 8s ease-in-out infinite', zIndex: 0 }} />
+                <div style={{ position: 'absolute', bottom: '10%', right: '5%', width: 'clamp(250px, 40vw, 400px)', height: 'clamp(250px, 40vw, 400px)', borderRadius: '50%', background: 'radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)', filter: 'blur(60px)', animation: 'float 10s ease-in-out infinite 2s', zIndex: 0 }} />
 
                 <div className="container" style={{ position: 'relative', zIndex: 1 }}>
                     <div style={{ textAlign: 'center', maxWidth: '1000px', margin: '0 auto' }}>
@@ -138,15 +138,20 @@ const Home = () => {
                             <div
                                 style={{
                                     display: 'flex',
-                                    flexWrap: 'nowrap', // Forced single line
-                                    justifyContent: 'center',
-                                    gap: '0.5rem', // Reduced gap further
-                                    maxWidth: '1200px',
-                                    margin: '0 auto',
-                                    padding: '0 1rem',
-                                    overflowX: 'visible' // Ensure no scrollbars hide content if possible, flex will shrink items
+                                    flexWrap: 'nowrap',
+                                    justifyContent: 'flex-start', // Align start to allow scrolling from left
+                                    gap: '1rem',
+                                    maxWidth: '100vw', // constrained to viewport
+                                    margin: '0 -1.5rem', // Negative margin to break out of container padding
+                                    padding: '0 1.5rem 1.5rem', // Add padding for scroll bar space and alignment
+                                    overflowX: 'auto', // Enable scrolling
+                                    WebkitOverflowScrolling: 'touch',
+                                    scrollbarWidth: 'none', // Hide scrollbar for cleaner look
+                                    msOverflowStyle: 'none'
                                 }}
                             >
+                                {/* Spacer for centering sensation on desktop if needed, or just standard list */}
+                                <div style={{ flex: '0 0 auto', width: 'max(0px, calc(50% - 600px))' }} />
                                 {industries.map((industry, i) => (
                                     <motion.div
                                         key={i}
@@ -463,7 +468,7 @@ const Home = () => {
                         border: '1px solid var(--glass-border)',
                         boxShadow: '0 30px 60px rgba(0,0,0,0.15)',
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
                         gap: '4rem',
                         alignItems: 'center'
                     }}>
@@ -518,7 +523,7 @@ const Home = () => {
                 style={{ padding: '6rem 0' }}
             >
                 <div className="container">
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '4rem', alignItems: 'center' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem', alignItems: 'center' }}>
                         <div style={{ position: 'relative' }}>
                             <div style={{ borderRadius: '1.5rem', overflow: 'hidden', border: '1px solid var(--color-border)', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
                                 <video src="https://31701441.s21i.faiusr.com/58/ABUIABA6GAAgkdycvQYo-dej5AQ.mp4" autoPlay muted loop playsInline style={{ width: '100%', display: 'block' }} />
@@ -567,7 +572,7 @@ const Home = () => {
 
                     <div style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
                         gap: '2rem'
                     }}>
                         {[
@@ -641,7 +646,7 @@ const Home = () => {
                 style={{ padding: '6rem 0', background: 'var(--color-surface)' }}
             >
                 <div className="container">
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '4rem', alignItems: 'center' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem', alignItems: 'center' }}>
                         <div>
                             <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', marginBottom: '1.5rem', lineHeight: 1.1, fontWeight: 800 }}>
                                 Powerful and Affordable<br />
