@@ -312,9 +312,12 @@ section {
 
   /* Target specific children of testimonial-grid for sizing */
   .testimonial-grid>* {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
+    width: auto;
+    /* Allow auto sizing based on container padding */
+    max-width: 100%;
+    /* Prevent overflow */
+    box-sizing: border-box;
+    /* Ensure padding doesn't add to width */
   }
 
   /* Mobile Navigation */
@@ -374,5 +377,42 @@ section {
     transform: translate(-50%, -50%) rotate(6deg);
     opacity: 0.8;
     /* Slightly fade to reduce visual clutter */
+  }
+}
+
+/* Feature Tabs Mobile Optimization */
+@media (max-width: 768px) {
+  .feature-tabs-container {
+    padding: 1rem 1.5rem 2rem 1.5rem;
+    /* Geneours padding to reveal shadows */
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    /* Center the tabs as they fit on screen */
+    gap: 0.5rem !important;
+    margin: 0 -1.5rem 0;
+    /* Full width scroll, remove bottom margin as padding handles space */
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .feature-tabs-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .feature-tab-btn {
+    padding: 0.6rem 1rem !important;
+    flex-shrink: 0;
+    border-radius: 50px;
+  }
+
+  .feature-tab-label {
+    display: none;
+  }
+
+  .feature-tab-active .feature-tab-label {
+    display: inline-block;
+    margin-left: 0.5rem;
+    white-space: nowrap;
   }
 }

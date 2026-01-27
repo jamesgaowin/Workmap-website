@@ -421,21 +421,22 @@ const Home = () => {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6 }}
-                style={{ padding: '8rem 0', background: 'var(--color-bg)' }}
+                style={{ padding: '6rem 0', background: 'var(--color-bg)' }}
             >
                 <div className="container">
-                    <div style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '700px', margin: '0 auto 4rem' }}>
-                        <h2 style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', marginBottom: '1rem', fontWeight: 800 }}>All-in-One Platform</h2>
+                    <div style={{ textAlign: 'center', marginBottom: '2.5rem', maxWidth: '700px', margin: '0 auto 2.5rem' }}>
+                        <h2 style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', marginBottom: '0.75rem', fontWeight: 800 }}>All-in-One Platform</h2>
                         <p style={{ fontSize: '1.15rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>Simplify Complex Projects with Intuitive Tools</p>
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '4rem', flexWrap: 'wrap' }}>
+                    <div className="feature-tabs-container" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
                         {featureTabs.map((tab, i) => (
                             <motion.button
                                 key={i}
                                 onClick={() => setActiveTab(i)}
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.98 }}
+                                className={`feature-tab-btn ${activeTab === i ? 'feature-tab-active' : ''}`}
                                 style={{
                                     display: 'flex',
                                     alignItems: 'center',
@@ -453,44 +454,56 @@ const Home = () => {
                                 }}
                             >
                                 <img src={tab.icon} alt="" style={{ width: '22px', height: '22px', filter: activeTab === i ? 'brightness(0) invert(1)' : 'none' }} />
-                                {tab.title}
+                                <span className="feature-tab-label">{tab.title}</span>
                             </motion.button>
                         ))}
                     </div>
 
                     <div className="glass grid-responsive" style={{
-                        padding: 'clamp(1.5rem, 4vw, 3.5rem)', // Slightly reduced min padding
+                        padding: 'clamp(1.25rem, 3vw, 3rem)', // Reduced padding
                         borderRadius: '2rem',
-                        border: '1px solid var(--glass-border)',
-                        boxShadow: '0 30px 60px rgba(0,0,0,0.15)',
-                        // display, gridTemplateColumns, gap handled by CSS class
-                        alignItems: 'center'
+                        border: '1px solid rgba(255, 255, 255, 0.08)',
+                        boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.3)',
+                        alignItems: 'center',
+                        overflow: 'hidden'
                     }}>
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={activeTab}
-                                initial={{ opacity: 0, x: -20 }}
+                                initial={{ opacity: 0, x: 20 }}
                                 animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: 20 }}
-                                transition={{ duration: 0.4 }}
+                                exit={{ opacity: 0, x: -20 }}
+                                transition={{ duration: 0.3 }}
+                                drag="x"
+                                dragConstraints={{ left: 0, right: 0 }}
+                                dragElastic={0.2}
+                                onDragEnd={(e, { offset, velocity }) => {
+                                    const swipeSensitivity = 50;
+                                    if (offset.x < -swipeSensitivity) {
+                                        if (activeTab < featureTabs.length - 1) setActiveTab(activeTab + 1);
+                                    } else if (offset.x > swipeSensitivity) {
+                                        if (activeTab > 0) setActiveTab(activeTab - 1);
+                                    }
+                                }}
+                                style={{ touchAction: 'pan-y' }}
                             >
-                                <h3 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.25rem)', marginBottom: '2rem', lineHeight: 1.2, fontWeight: 700 }}>{featureTabs[activeTab].heading}</h3>
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+                                <h3 style={{ fontSize: 'clamp(1.25rem, 4vw, 2.25rem)', marginBottom: '1rem', lineHeight: 1.2, fontWeight: 700, whiteSpace: 'nowrap' }}>{featureTabs[activeTab].heading}</h3>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                                     {featureTabs[activeTab].bullets.map((bullet, i) => (
                                         <motion.div
                                             key={i}
                                             initial={{ opacity: 0, x: -10 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: i * 0.1 }}
-                                            style={{ display: 'flex', alignItems: 'flex-start', gap: '1.25rem', color: 'var(--color-text-muted)', fontSize: '1.05rem', lineHeight: 1.6 }}
+                                            style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 1.4 }} // Compact text
                                         >
-                                            <div style={{ color: 'var(--color-primary)', flexShrink: 0, marginTop: '0.1rem' }}><CheckCircle size={24} /></div>
+                                            <div style={{ color: 'var(--color-primary)', flexShrink: 0, marginTop: '0.1rem' }}><CheckCircle size={18} /></div>
                                             <span>{bullet}</span>
                                         </motion.div>
                                     ))}
                                 </div>
-                                <div style={{ marginTop: '3rem' }}>
-                                    <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '1rem 2rem', fontSize: '1.05rem' }}>Start Using Now</a>
+                                <div style={{ marginTop: '1.5rem' }}>
+                                    <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem' }}>Start Using Now</a>
                                 </div>
                             </motion.div>
                         </AnimatePresence>
@@ -527,21 +540,21 @@ const Home = () => {
                     <div className="testimonial-grid">
                         {[
                             {
-                                quote: "Aim.Link has completely transformed how we approach complex projects. The dynamic mind maps and customizable views help our team stay aligned and focused at every stage.",
+                                quote: "aim.link has completely transformed how we approach complex projects. The dynamic mind maps and customizable views help our team stay aligned and focused at every stage.",
                                 title: "Improve Project Clarity",
                                 author: "Emily Chen",
                                 role: "Project Manager",
                                 color: "#818cf8"
                             },
                             {
-                                quote: "Since adopting Aim.Link, we've cut down on repetitive tasks by automating project workflows. Our team can now concentrate on innovation rather than admin work.",
+                                quote: "Since adopting aim.link, we've cut down on repetitive tasks by automating project workflows. Our team can now concentrate on innovation rather than admin work.",
                                 title: "Boost Efficiency",
                                 author: "David Lee",
                                 role: "R&D Manager",
                                 color: "#fb923c"
                             },
                             {
-                                quote: "With Aim.Link’s real-time dashboards and AI-driven insights, we’ve accelerated our product development cycles and reduced project delays significantly.",
+                                quote: "With aim.link’s real-time dashboards and AI-driven insights, we’ve accelerated our product development cycles and reduced project delays significantly.",
                                 title: "Deliver Faster",
                                 author: "Sophia Martinez",
                                 role: "Operations Director",
@@ -607,7 +620,7 @@ const Home = () => {
                                 <span className="text-gradient">for Every Team</span>
                             </h2>
                             <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
-                                Aim.Link empowers teams of all sizes to simplify workflows, collaborate seamlessly, and tackle even the most complex projects—all at an affordable price. Unlock your team’s full potential with tools designed to grow with you.
+                                <strong style={{ fontWeight: 800, color: 'var(--color-text)' }}>aim.link</strong> empowers teams of all sizes to simplify workflows, collaborate seamlessly, and tackle even the most complex projects—all at an affordable price. Unlock your team’s full potential with tools designed to grow with you.
                             </p>
                             <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
                                 Get Started
@@ -626,27 +639,27 @@ const Home = () => {
                                     whileHover={{ y: -5 }}
                                     className="glass"
                                     style={{
-                                        padding: '2rem',
-                                        borderRadius: '1.5rem',
+                                        padding: '1.25rem', // Reduced padding
+                                        borderRadius: '1rem',
                                         textAlign: 'left',
                                         border: '1px solid var(--glass-border)'
                                     }}
                                 >
                                     <div style={{
-                                        width: '50px',
-                                        height: '50px',
-                                        borderRadius: '12px',
+                                        width: '40px', // Smaller icon container
+                                        height: '40px',
+                                        borderRadius: '10px',
                                         background: 'rgba(99,102,241,0.1)',
                                         color: 'var(--color-primary)',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        marginBottom: '1.25rem'
+                                        marginBottom: '0.75rem' // Tighter margin
                                     }}>
-                                        <feature.icon size={24} />
+                                        <feature.icon size={20} /> {/* Smaller icon */}
                                     </div>
-                                    <h4 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem', lineHeight: 1.3 }}>{feature.title}</h4>
-                                    <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>{feature.desc}</p>
+                                    <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.25rem', lineHeight: 1.2 }}>{feature.title}</h4>
+                                    <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.4 }}>{feature.desc}</p>
                                 </motion.div>
                             ))}
                         </div>
