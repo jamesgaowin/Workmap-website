@@ -28,7 +28,7 @@ const Navbar = () => {
     const navLinks = [
         { name: 'Product', path: '/' },
         { name: 'Pricing', path: '/pricing' },
-        { name: 'Guide', path: 'https://help.aim.link', external: true },
+        { name: 'Guide', path: '/guide/definitions' },
         {
             name: 'Service',
             path: '/service',

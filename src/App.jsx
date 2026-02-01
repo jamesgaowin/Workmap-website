@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 import Service from './pages/Service';
+import Guide from './pages/Guide';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 
@@ -24,6 +25,8 @@ function App() {
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/service" element={<Service />} />
+              <Route path="/guide" element={<Guide />} />
+              <Route path="/guide/:docId" element={<Guide />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
 
