@@ -17,25 +17,13 @@ const Footer = () => {
                         </p>
                     </div>
 
-                    {/* 
                     <div>
-                        <h4 style={{ color: 'var(--color-text)', marginBottom: '1.2rem', fontWeight: 600 }}>Product</h4>
+                        <h4 style={{ color: 'var(--color-text)', marginBottom: '1.2rem', fontWeight: 600 }}>Legal</h4>
                         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                            <li><a href="#" style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', transition: 'color 0.2s' }}>Features</a></li>
-                            <li><a href="#" style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', transition: 'color 0.2s' }}>Integrations</a></li>
-                            <li><a href="#" style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', transition: 'color 0.2s' }}>Pricing</a></li>
+                            <li><a href="/privacy" style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', transition: 'color 0.2s', textDecoration: 'none' }}>Privacy Policy</a></li>
+                            <li><a href="/terms" style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', transition: 'color 0.2s', textDecoration: 'none' }}>Terms of Service</a></li>
                         </ul>
                     </div>
-
-                    <div>
-                        <h4 style={{ color: 'var(--color-text)', marginBottom: '1.2rem', fontWeight: 600 }}>Company</h4>
-                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                            <li><a href="#" style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', transition: 'color 0.2s' }}>About Us</a></li>
-                            <li><a href="#" style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', transition: 'color 0.2s' }}>Careers</a></li>
-                            <li><a href="#" style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', transition: 'color 0.2s' }}>Blog</a></li>
-                        </ul>
-                    </div> 
-                    */}
 
                     <div>
                         <h4 style={{ color: 'var(--color-text)', marginBottom: '1.2rem', fontWeight: 600 }}>Connect</h4>

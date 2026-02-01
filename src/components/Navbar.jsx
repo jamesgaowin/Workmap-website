@@ -34,8 +34,8 @@ const Navbar = () => {
             path: '/service',
             children: [
                 { name: 'Contact Us', path: '/contact' },
-                { name: 'Privacy Policy', path: 'https://help.aim.link/docs/Privacy-Policy', external: true },
-                { name: 'Terms of Service', path: 'https://help.aim.link/docs/Terms-of-Service', external: true }
+                { name: 'Privacy Policy', path: '/privacy' },
+                { name: 'Terms of Service', path: '/terms' }
             ]
         },
     ];
