@@ -1,4 +1,4 @@
-# Task Groups
+
 
 Task groups allow you to organize tasks within a project by dimensions such as working stage, type, or phase. This decomposition helps project managers break down complex projects into manageable parts.
 

@@ -1,4 +1,4 @@
-# Permission Management
+
 
 *Note: Detailed documentation for Permissions is arriving soon.*
 
@@ -11,4 +11,4 @@ aim.link offers a granular permission system to ensure data security and operati
 4.  **Guests/Limited Users**: (If applicable) Restricted to viewing or commenting only.
 
 ## Customizing Permissions
-Navigate to **Team Settings** -> **Permission Management** to create custom roles and define exactly what actions each role can perform.
+Navigate to **Team Settings** -> **Permission** to create custom roles and define exactly what actions each role can perform.

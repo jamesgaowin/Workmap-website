@@ -1,11 +1,11 @@
-# Approvals
+
 
 The **Approval System** ensures governance over critical project actions.
 *   *Actions Supported*: Creating, Deleting, and Archiving Projects/Tasks.
 *   *Availability*: Professional and Business Editions.
 
 ## Configuration
-**Path**: Permission Management -> Function Permissions -> Approval Settings.
+**Path**: Permission -> Function Permissions -> Approval Settings.
 
 1.  **Switch**: Turn approval "On" or "Off" for specific actions.
 2.  **Exemptions**: Select users who *do not* need approval (e.g., Managers).

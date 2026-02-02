@@ -1,4 +1,4 @@
-# Task View
+
 
 ## View Modes
 aim.link supports multiple ways to visualize tasks:

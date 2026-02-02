@@ -1,4 +1,4 @@
-# Star & Share Project
+
 
 ## Star a Project
 Keep track of projects you aren't directly working on.

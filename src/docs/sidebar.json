@@ -3,14 +3,14 @@
         "category": "Start with aim.link",
         "pages": [
             {
+                "title": "Quick Start Guide",
+                "id": "quick-start",
+                "file": "start-with-aim-link/quick-start.md"
+            },
+            {
                 "title": "Definitions",
                 "id": "definitions",
                 "file": "start-with-aim-link/definitions.md"
-            },
-            {
-                "title": "Basic Operation Steps",
-                "id": "basic-operation",
-                "file": "start-with-aim-link/basic-operation.md"
             }
         ]
     },
@@ -158,7 +158,7 @@
         "category": "Team Setting",
         "pages": [
             {
-                "title": "Permission Management",
+                "title": "Permission",
                 "id": "permissions",
                 "file": "team-setting/permissions.md"
             },

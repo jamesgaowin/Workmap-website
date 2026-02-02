@@ -1,4 +1,4 @@
-# WBS Map (Work Breakdown Structure)
+
 
 The **Mind Map** view is a powerful graphical tool for creating Work Breakdown Structures (WBS) and managing tasks hierarchically. It is ideal for project scoping and brainstorming.
 

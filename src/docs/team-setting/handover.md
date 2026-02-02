@@ -1,4 +1,4 @@
-# Work Handover
+
 
 The **Work Handover** function ensures business continuity during personnel changes by transferring tasks and permissions.
 *   *Availability*: All versions.

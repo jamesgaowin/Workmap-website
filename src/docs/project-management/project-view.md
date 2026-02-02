@@ -1,4 +1,4 @@
-# Project View
+
 
 ## Left Navigation Bar
 The "Project" page displays personal and team projects in the left sidebar:
@@ -8,7 +8,7 @@ The "Project" page displays personal and team projects in the left sidebar:
 *   **Starred**: Projects you have starred.
 *   **All Projects**: All projects visible to you.
 
-## Task View in Projects
+## Project View
 aim.link supports multiple project visualization methods:
 
 ### 1. Card View

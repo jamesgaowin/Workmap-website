@@ -1,4 +1,4 @@
-# Enterprise Calendar
+
 
 The **Enterprise Calendar** defines the working hours, rest days, and holidays for the entire organization.
 *   **Impact**: Modifying this automatically adjusts the schedule of all tasks system-wide.

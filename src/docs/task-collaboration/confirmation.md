@@ -1,4 +1,4 @@
-# Task Confirmation & Completion
+
 
 ## Task Claiming
 1.  Go to the **"To be assigned"** list.

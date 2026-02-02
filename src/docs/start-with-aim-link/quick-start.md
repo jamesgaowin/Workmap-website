@@ -1,5 +1,3 @@
-# Basic Operation Steps
-
 aim.link focuses on project decomposition and task collaboration. It helps you break down goals, collaborate on work, and collect results for complex projects across different industries.
 
 ### 1. Sign up / Login
@@ -8,19 +6,22 @@ aim.link supports web sign-up and login, providing independent terminals for a b
 #### Use Email to Sign Up
 Access [https://aim.link](https://aim.link) in a browser, then click on **Get Started**. Follow the instructions to fulfill profile creation, or log in directly with your Google account.
 
+![Operation Overview](/images/docs/basic-operation/1.png)
+![Project Creation](/images/docs/basic-operation/2.png)
+
 ### 2. Create Projects and Import Tasks
 Create projects in aim.link by breaking down the development process into specific tasks. Convert previous management methods (spreadsheets, emails, offline meetings) into online modes for efficient collaboration and automated statistics.
 
 #### 2.1 Create a Project
 1.  In the project module, click **Create Project** in the upper right corner.
-2.  Select **Create Directly**.
+2.  Select **Blank Project**.
 3.  Enter the project name, start/end time, introduction, and labels.
 4.  Set personnel permissions and task notifications.
 5.  Add components freely as needed.
 
+![Task Import](/images/docs/basic-operation/3.png)
+
 #### 2.2 Importing Tasks
-1.  **Prepare Excel**: Update the task executor, reviewer, and planned start/end times in your Excel table.
-2.  **Import**: Choose **More** -> **Import from EXCEL**, then upload the file.
 
 ### 3. Task Operation
 *   **Auto-Tracking**: No more manual tracking of on-time work completion.
@@ -53,6 +54,8 @@ Automate data statistics to reduce manpower and time costs.
 *   **Team Administrators** can view data for all teammates.
 *   **Project Managers** view data within their authority.
 
+![Dashboard View](/images/docs/basic-operation/4.png)
+
 **Steps to Create:**
 1.  Enter the **Dashboard** module.
 2.  Click **Create New Dashboard**.
@@ -60,9 +63,3 @@ Automate data statistics to reduce manpower and time costs.
 4.  Select the statistical cards needed and click **Create**.
 
 Dashboards can be shared with superiors (even if not in the team). Click on numbers in the table to drill down into details. aim.link also supports exporting detailed lists.
-
-## Illustrations
-![Operation Overview](/images/docs/basic-operation/1.png)
-![Project Creation](/images/docs/basic-operation/2.png)
-![Task Import](/images/docs/basic-operation/3.png)
-![Dashboard View](/images/docs/basic-operation/4.png)

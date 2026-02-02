@@ -1,4 +1,4 @@
-# Gantt Chart
+
 
 A **Gantt Chart** visualizes project schedules and progress over time. It is essential for understanding the planned vs. actual progress of tasks.
 

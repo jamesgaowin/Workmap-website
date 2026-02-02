@@ -1,4 +1,4 @@
-# Project Overview & Milestones
+
 
 The **Project Overview** is your dashboard for the project's pulse. It aggregates statistics, milestones, announcements, and dynamics.
 

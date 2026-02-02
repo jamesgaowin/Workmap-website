@@ -207,8 +207,8 @@ const Guide = () => {
                                     h2: ({ node, ...props }) => <h2 style={{ fontSize: '1.5rem', marginTop: '1.5rem', marginBottom: '0.75rem', fontWeight: 700, borderBottom: '1px solid var(--color-border)', paddingBottom: '0.5rem' }} {...props} />,
                                     h3: ({ node, ...props }) => <h3 style={{ fontSize: '1.25rem', marginTop: '1.25rem', marginBottom: '0.5rem', fontWeight: 600 }} {...props} />,
                                     p: ({ node, ...props }) => <p style={{ marginBottom: '1rem', lineHeight: 1.6, color: 'var(--color-text-muted)' }} {...props} />,
-                                    ul: ({ node, ...props }) => <ul style={{ paddingLeft: '1.5rem', marginBottom: '1rem', color: 'var(--color-text-muted)' }} {...props} />,
-                                    li: ({ node, ...props }) => <li style={{ marginBottom: '0.5rem' }} {...props} />,
+                                    ul: ({ node, ...props }) => <ul style={{ paddingLeft: '1.5rem', marginTop: '0.5rem', marginBottom: '1rem', color: 'var(--color-text-muted)' }} {...props} />,
+                                    li: ({ node, ...props }) => <li style={{ marginBottom: '0.5rem', lineHeight: '1.6' }} {...props} />,
                                     a: ({ node, ...props }) => <a style={{ color: 'var(--color-primary)', textDecoration: 'underline' }} {...props} />,
                                     blockquote: ({ node, ...props }) => <blockquote style={{ borderLeft: '4px solid var(--color-primary)', paddingLeft: '1rem', fontStyle: 'italic', background: 'var(--color-surface)', padding: '1rem', borderRadius: '0.5rem', marginBottom: '1rem' }} {...props} />,
                                     img: ({ node, ...props }) => <img style={{ maxWidth: '100%', borderRadius: '0.5rem', margin: '1.5rem 0', border: '1px solid var(--color-border)' }} {...props} />

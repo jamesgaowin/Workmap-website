@@ -1,4 +1,4 @@
-# Timeline & System Logs
+
 
 ## Timeline
 A comprehensive activity stream for your projects.

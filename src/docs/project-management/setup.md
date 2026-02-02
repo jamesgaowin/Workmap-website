@@ -1,4 +1,4 @@
-# Project Setup
+
 
 Project settings are managed by Project Owners, Administrators, and users with specific project management permissions.
 **Access Route**: Project Menu -> **Project Settings** (upper right corner).

@@ -1,4 +1,4 @@
-# Work Reports
+
     
 The **Reporting Function** allows teams to automate status updates and progress tracking.
 *   *Availability*: Professional and Business Editions.

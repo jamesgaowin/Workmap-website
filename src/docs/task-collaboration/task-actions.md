@@ -1,4 +1,4 @@
-# Task: Move, Duplicate, Terminate, Restart
+
 
 ## Move Task
 Transfer a task to a different list or project.

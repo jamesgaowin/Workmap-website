@@ -1,4 +1,4 @@
-# Project Templates
+
 
 aim.link provides industry-standard templates and supports custom enterprise templates to accelerate project setup.
 

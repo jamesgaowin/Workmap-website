@@ -1,4 +1,4 @@
-# Labels (Tags)
+
 
 **Labels** allow you to categorize and quickly locate tasks or projects based on custom attributes.
 

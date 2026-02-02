@@ -1,4 +1,4 @@
-# Integration & Performance Coefficient
+
 
 aim.link uses "Performance" (Integration) to reflect the value of work and assist in performance evaluation.
 

@@ -1,4 +1,4 @@
-# Notifications
+
 
 Customize how and when team members receive system alerts.
 

@@ -1,4 +1,4 @@
-# Recycle Bin
+
 
 The **Recycle Bin** acts as a safety net, storing deleted items before permanent removal.
 **Path**: Settings -> Recycle Bin.

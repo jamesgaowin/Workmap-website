@@ -1,4 +1,4 @@
-# Team Work Calendar
+
 
 The **System Calendar** provides an integrated view of tasks across personnel, projects, and teams for any given month.
 
