@@ -28,7 +28,7 @@ const Navbar = () => {
     const navLinks = [
         { name: 'Product', path: '/' },
         { name: 'Pricing', path: '/pricing' },
-        { name: 'Guide', path: '/guide/definitions' },
+        { name: 'Guide', path: '/guide/quick-start' },
         {
             name: 'Service',
             path: '/service',
@@ -64,7 +64,31 @@ const Navbar = () => {
                     onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.02)'}
                     onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
                 >
-                    <img src={theme === 'dark' ? '/assets/logo_dark.png' : '/assets/logo.png'} alt="aim.link logo" style={{ height: '2.4rem', width: 'auto' }} />
+                    <div style={{ display: 'grid', alignItems: 'center' }}>
+                        {/* Preload both logos and transition opacity for instant switching */}
+                        <img
+                            src="/assets/logo_dark.png"
+                            alt="aim.link logo"
+                            style={{
+                                height: '2.5rem',
+                                width: 'auto',
+                                gridArea: '1/1',
+                                opacity: theme === 'dark' ? 1 : 0,
+                                transition: 'opacity 0.3s ease',
+                            }}
+                        />
+                        <img
+                            src="/assets/logo.png"
+                            alt="aim.link logo"
+                            style={{
+                                height: '2.4rem',
+                                width: 'auto',
+                                gridArea: '1/1',
+                                opacity: theme === 'dark' ? 0 : 1,
+                                transition: 'opacity 0.3s ease',
+                            }}
+                        />
+                    </div>
                 </Link>
 
                 {/* Desktop Menu */}
