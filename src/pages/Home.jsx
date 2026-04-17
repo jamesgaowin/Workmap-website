@@ -111,7 +111,7 @@ const Home = () => {
                             transition={{ delay: 0.5 }}
                             style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '5rem', flexWrap: 'wrap' }}
                         >
-                            <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
+                            <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
                                 Get Started Free
                             </a>
                             <a href="#features" className="btn btn-outline" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
@@ -503,7 +503,7 @@ const Home = () => {
                                     ))}
                                 </div>
                                 <div style={{ marginTop: '1.5rem' }}>
-                                    <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem' }}>Start Using Now</a>
+                                    <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem' }}>Start Using Now</a>
                                 </div>
                             </motion.div>
                         </AnimatePresence>
@@ -622,7 +622,7 @@ const Home = () => {
                             <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
                                 <strong style={{ fontWeight: 800, color: 'var(--color-text)' }}>aim.link</strong> empowers teams of all sizes to simplify workflows, collaborate seamlessly, and tackle even the most complex projects—all at an affordable price. Unlock your team’s full potential with tools designed to grow with you.
                             </p>
-                            <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
+                            <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
                                 Get Started
                             </a>
                         </div>
@@ -678,10 +678,10 @@ const Home = () => {
                     >
                         <h2 style={{ fontSize: '3.5rem', marginBottom: '2rem', letterSpacing: '-0.02em' }}>Ready to Transform?</h2>
                         <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                            <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '1rem 3rem', fontSize: '1.1rem' }}>
+                            <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '1rem 3rem', fontSize: '1.1rem' }}>
                                 Start Free Trial Today
                             </a>
-                            <a href="https://app.aim.link/login" className="btn btn-outline" style={{ padding: '1rem 3rem', fontSize: '1.1rem' }}>
+                            <a href="https://appv2.aim.link/signin" className="btn btn-outline" style={{ padding: '1rem 3rem', fontSize: '1.1rem' }}>
                                 Request Demo
                             </a>
                         </div>
