@@ -1,13 +1,74 @@
 import React from 'react';
-import { Twitter, Linkedin, Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { Twitter, Linkedin, Facebook, Instagram, MessageCircle, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 
+const VOUCHAP_MARKETING_URL = import.meta.env.VITE_VOUCHAP_MARKETING_URL ?? 'https://vouchap.com';
+
 const Footer = () => {
     const { theme } = useTheme();
+    const partnerSurface = theme === 'dark' ? 'rgba(99, 102, 241, 0.12)' : 'rgba(99, 102, 241, 0.07)';
+    const partnerBorder = theme === 'dark' ? 'rgba(129, 140, 248, 0.45)' : 'rgba(99, 102, 241, 0.35)';
     return (
         <footer style={{ borderTop: '1px solid var(--glass-border)', marginTop: '5rem', padding: '4rem 0 2rem', background: 'var(--color-surface)' }}>
             <div className="container">
+                <a
+                    href={VOUCHAP_MARKETING_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                        display: 'block',
+                        textDecoration: 'none',
+                        color: 'inherit',
+                        marginBottom: '2.5rem',
+                        padding: '1.25rem 1.5rem',
+                        borderRadius: '16px',
+                        border: `1px solid ${partnerBorder}`,
+                        background: partnerSurface,
+                        boxShadow: theme === 'dark' ? '0 12px 40px rgba(0,0,0,0.35)' : '0 10px 36px rgba(99, 102, 241, 0.12)',
+                        transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = 'translateY(-2px)';
+                        e.currentTarget.style.boxShadow = theme === 'dark' ? '0 16px 48px rgba(0,0,0,0.45)' : '0 14px 44px rgba(99, 102, 241, 0.2)';
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = 'translateY(0)';
+                        e.currentTarget.style.boxShadow = theme === 'dark' ? '0 12px 40px rgba(0,0,0,0.35)' : '0 10px 36px rgba(99, 102, 241, 0.12)';
+                    }}
+                >
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.25rem', justifyContent: 'space-between' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', minWidth: 0 }}>
+                            <img src="/assets/partner-vouchap.png" alt="Vouchap" style={{ height: '2.75rem', width: 'auto', flexShrink: 0 }} />
+                            <div style={{ minWidth: 0 }}>
+                                <div style={{ fontSize: '0.7rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--color-primary)', marginBottom: '0.35rem' }}>
+                                    Vertical app on aim.link
+                                </div>
+                                <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--color-text)', lineHeight: 1.3 }}>
+                                    Vouchap — receipts &amp; tax workflow
+                                </div>
+                                <p style={{ margin: '0.4rem 0 0', fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: 1.55, maxWidth: '36rem' }}>
+                                    A vertical application built on the aim.link platform for firms and clients.
+                                </p>
+                            </div>
+                        </div>
+                        <span
+                            style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.4rem',
+                                fontWeight: 600,
+                                fontSize: '0.9rem',
+                                color: 'var(--color-primary)',
+                                whiteSpace: 'nowrap'
+                            }}
+                        >
+                            Visit Vouchap
+                            <ExternalLink size={18} aria-hidden />
+                        </span>
+                    </div>
+                </a>
+
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '3rem', marginBottom: '3rem' }}>
                     <div>
                         <div style={{ marginBottom: '1rem', display: 'grid', alignItems: 'center' }}>
