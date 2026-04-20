@@ -125,7 +125,7 @@
 - WhatsApp: https://wa.me/qr/MXD7LEXHORRLK1
 
 ### CTA 按钮
-- 所有 "Get Started" 按钮链接到: https://appv2.aim.link/signin
+- 所有 "Get Started" 按钮链接到: https://app.aim.link/login
 
 ## 📋 建议的后续优化
 

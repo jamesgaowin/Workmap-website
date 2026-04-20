@@ -33,7 +33,7 @@ const Service = () => {
 
                 <div style={{ marginTop: '6rem', textAlign: 'center' }}>
                     <h2 style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>Ready to Scale?</h2>
-                    <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.1rem' }}>
+                    <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.1rem' }}>
                         Join 2,000+ Happy Teams
                     </a>
                 </div>

@@ -35,7 +35,7 @@
 - [ ] 主题切换（深色 ↔ 浅色）正常工作
 - [ ] 所有导航链接正确跳转
 - [ ] 外部链接在新标签打开
-- [ ] "Get Started" 按钮链接到 https://appv2.aim.link/signin
+- [ ] "Get Started" 按钮链接到 https://app.aim.link/login
 - [ ] 社交媒体链接正确
 - [ ] 滚动时导航栏变为玻璃态效果
 - [ ] 页面滚动时动画触发
