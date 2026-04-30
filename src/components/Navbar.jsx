@@ -289,7 +289,7 @@ const Navbar = () => {
                             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
                         </button>
 
-                        <a href="https://app.aim.link/login" className="btn btn-primary" style={{ padding: '0.5rem 1.25rem', fontSize: '0.85rem' }}>
+                        <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '0.5rem 1.25rem', fontSize: '0.85rem' }}>
                             Get Started
                         </a>
                     </div>
@@ -448,7 +448,7 @@ const Navbar = () => {
                                     </a>
                                 ))}
                             </div>
-                            <a href="https://app.aim.link/login" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '1rem' }}>
+                            <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '1rem' }}>
                                 Get Started
                             </a>
                         </div>
