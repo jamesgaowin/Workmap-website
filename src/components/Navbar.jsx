@@ -67,7 +67,7 @@ const Navbar = () => {
                     <div style={{ display: 'grid', alignItems: 'center' }}>
                         {/* Preload both logos and transition opacity for instant switching */}
                         <img
-                            src="/assets/logo_dark-o.png"
+                            src="/assets/logo_dark.png"
                             alt="aim.link logo"
                             style={{
                                 height: 'clamp(1.9rem, 4.5vw, 2.55rem)',
@@ -81,7 +81,7 @@ const Navbar = () => {
                             }}
                         />
                         <img
-                            src="/assets/logo-o.png"
+                            src="/assets/logo.png"
                             alt="aim.link logo"
                             style={{
                                 height: 'clamp(1.9rem, 4.5vw, 2.55rem)',

@@ -73,7 +73,7 @@ const Footer = () => {
                     <div>
                         <div style={{ marginBottom: '1rem', display: 'grid', alignItems: 'center' }}>
                             <img
-                                src="/assets/logo_dark-o.png"
+                                src="/assets/logo_dark.png"
                                 alt="aim.link logo"
                                 style={{
                                     height: 'clamp(2rem, 4.2vw, 2.65rem)',
@@ -87,7 +87,7 @@ const Footer = () => {
                                 }}
                             />
                             <img
-                                src="/assets/logo-o.png"
+                                src="/assets/logo.png"
                                 alt="aim.link logo"
                                 style={{
                                     height: 'clamp(2rem, 4.2vw, 2.65rem)',
