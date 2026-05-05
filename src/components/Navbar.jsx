@@ -67,22 +67,28 @@ const Navbar = () => {
                     <div style={{ display: 'grid', alignItems: 'center' }}>
                         {/* Preload both logos and transition opacity for instant switching */}
                         <img
-                            src="/assets/logo_dark.png"
+                            src="/assets/logo_dark-o.png"
                             alt="aim.link logo"
                             style={{
-                                height: '2.5rem',
+                                height: 'clamp(1.9rem, 4.5vw, 2.55rem)',
                                 width: 'auto',
+                                maxWidth: 'min(11.5rem, 62vw)',
+                                objectFit: 'contain',
+                                display: 'block',
                                 gridArea: '1/1',
                                 opacity: theme === 'dark' ? 1 : 0,
                                 transition: 'opacity 0.3s ease',
                             }}
                         />
                         <img
-                            src="/assets/logo.png"
+                            src="/assets/logo-o.png"
                             alt="aim.link logo"
                             style={{
-                                height: '2.4rem',
+                                height: 'clamp(1.9rem, 4.5vw, 2.55rem)',
                                 width: 'auto',
+                                maxWidth: 'min(11.5rem, 62vw)',
+                                objectFit: 'contain',
+                                display: 'block',
                                 gridArea: '1/1',
                                 opacity: theme === 'dark' ? 0 : 1,
                                 transition: 'opacity 0.3s ease',

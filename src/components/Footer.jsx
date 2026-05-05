@@ -73,22 +73,28 @@ const Footer = () => {
                     <div>
                         <div style={{ marginBottom: '1rem', display: 'grid', alignItems: 'center' }}>
                             <img
-                                src="/assets/logo_dark.png"
+                                src="/assets/logo_dark-o.png"
                                 alt="aim.link logo"
                                 style={{
-                                    height: '2.6rem',
+                                    height: 'clamp(2rem, 4.2vw, 2.65rem)',
                                     width: 'auto',
+                                    maxWidth: 'min(12rem, 85%)',
+                                    objectFit: 'contain',
+                                    display: 'block',
                                     gridArea: '1/1',
                                     opacity: theme === 'dark' ? 1 : 0,
                                     transition: 'opacity 0.3s ease'
                                 }}
                             />
                             <img
-                                src="/assets/logo.png"
+                                src="/assets/logo-o.png"
                                 alt="aim.link logo"
                                 style={{
-                                    height: '2.5rem',
+                                    height: 'clamp(2rem, 4.2vw, 2.65rem)',
                                     width: 'auto',
+                                    maxWidth: 'min(12rem, 85%)',
+                                    objectFit: 'contain',
+                                    display: 'block',
                                     gridArea: '1/1',
                                     opacity: theme === 'dark' ? 0 : 1,
                                     transition: 'opacity 0.3s ease'
