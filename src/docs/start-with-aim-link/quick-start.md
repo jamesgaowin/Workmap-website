@@ -1,10 +1,10 @@
 aim.link focuses on project decomposition and task collaboration. It helps you break down goals, collaborate on work, and collect results for complex projects across different industries.
 
 ### 1. Sign up / Login
-aim.link supports web sign-up and login, providing independent terminals for a better experience in project establishment, task entry, and statistical queries.
+aim.link supports web sign-up and login at **[workmap.aim.link](https://workmap.aim.link)**, providing a better experience for project planning, task collaboration, and deep work with Focusing.
 
 #### Use Email to Sign Up
-Access [https://aim.link](https://aim.link) in a browser, then click on **Get Started**. Follow the instructions to fulfill profile creation, or log in directly with your Google account.
+Open [https://workmap.aim.link](https://workmap.aim.link) (or [https://workmap.aim.link/signin](https://workmap.aim.link/signin)), then click **Get Started** / **Sign in**. Create a profile with email, or continue with Google.
 
 ![Operation Overview](/images/docs/basic-operation/1.png)
 ![Project Creation](/images/docs/basic-operation/2.png)

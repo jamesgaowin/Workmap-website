@@ -14,9 +14,9 @@ const Pricing = () => {
                         <h3 style={{ fontSize: '1.5rem' }}>Standard</h3>
                         <div style={{ fontSize: '2.5rem', fontWeight: 700, margin: '1rem 0' }}>$9.99 <span style={{ fontSize: '1rem', color: 'var(--color-text-muted)', fontWeight: 400 }}>/seat/mo</span></div>
                         <p style={{ color: 'var(--color-text-muted)', marginBottom: '2rem' }}>30-Day Free Trial. Perfect for small teams.</p>
-                        <button className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>Start Free Trial</button>
+                        <a href="https://workmap.aim.link/signin" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center', display: 'inline-flex' }}>Start Free Trial</a>
                         <ul style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1 }}>
-                            {['Up to 10 projects', 'Full Mindmap access', 'Standard analytics', 'Email support'].map(f => (
+                            {['Up to 10 projects', 'Work Map & Todo', 'Focusing & Flow map', 'Email support'].map(f => (
                                 <li key={f} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}><Check size={18} /> {f}</li>
                             ))}
                         </ul>
@@ -28,9 +28,9 @@ const Pricing = () => {
                         <h3 style={{ fontSize: '1.5rem' }}>Profession</h3>
                         <div style={{ fontSize: '2.5rem', fontWeight: 700, margin: '1rem 0' }}>$19.99 <span style={{ fontSize: '1rem', color: 'var(--color-text-muted)', fontWeight: 400 }}>/seat/mo</span></div>
                         <p style={{ color: 'var(--color-text-muted)', marginBottom: '2rem' }}>30-Day Free Trial. For growing enterprises.</p>
-                        <button className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>Start Free Trial</button>
+                        <a href="https://workmap.aim.link/signin" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', display: 'inline-flex' }}>Start Free Trial</a>
                         <ul style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1 }}>
-                            {['Unlimited projects', 'Advanced AI insights', 'Priority support', 'Custom views & templates'].map(f => (
+                            {['Unlimited projects', 'AI Work Map generation', 'Priority support', 'PDCA roles & Timeline'].map(f => (
                                 <li key={f} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}><Check size={18} className="text-primary" style={{ color: 'var(--color-primary)' }} /> {f}</li>
                             ))}
                         </ul>
@@ -41,7 +41,7 @@ const Pricing = () => {
                         <h3 style={{ fontSize: '1.5rem' }}>Business</h3>
                         <div style={{ fontSize: '2.5rem', fontWeight: 700, margin: '1rem 0' }}>Custom</div>
                         <p style={{ color: 'var(--color-text-muted)', marginBottom: '2rem' }}>Starting from $29.99/seat/month. Tailored needs.</p>
-                        <button className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>Contact Us</button>
+                        <a href="/contact" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center', display: 'inline-flex' }}>Contact Us</a>
                         <ul style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1 }}>
                             {['SSO & Advanced Security', 'Dedicated success manager', 'Custom development', 'On-premise options'].map(f => (
                                 <li key={f} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}><Check size={18} /> {f}</li>

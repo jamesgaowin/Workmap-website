@@ -1,6 +1,6 @@
-# Aim.Link Rebuild
+# Workmap Website
 
-This is a modern rebuild of the Aim.Link website using React + Vite.
+This is the marketing site for **Workmap** (React + Vite).
 
 ## Features
 - **Modern Design**: Premium dark mode aesthetics with glassmorphism and smooth animations.

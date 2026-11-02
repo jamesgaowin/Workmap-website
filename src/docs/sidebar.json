@@ -23,6 +23,11 @@
                 "file": "task-collaboration/todo-list.md"
             },
             {
+                "title": "Focusing",
+                "id": "focusing",
+                "file": "task-collaboration/focusing.md"
+            },
+            {
                 "title": "Task Creation & Modification",
                 "id": "task-creation",
                 "file": "task-collaboration/task-creation.md"
@@ -36,121 +41,46 @@
                 "title": "Confirmation & Completion",
                 "id": "confirmation",
                 "file": "task-collaboration/confirmation.md"
-            },
-            {
-                "title": "Move, Duplicate, Terminate, Restart",
-                "id": "task-actions",
-                "file": "task-collaboration/task-actions.md"
-            },
-            {
-                "title": "Reminders & Observing",
-                "id": "reminders",
-                "file": "task-collaboration/reminders.md"
-            },
-            {
-                "title": "Automation",
-                "id": "automation",
-                "file": "task-collaboration/automation.md"
-            },
-            {
-                "title": "Batch Operations",
-                "id": "batch-operations",
-                "file": "task-collaboration/batch-operations.md"
-            },
-            {
-                "title": "Task View",
-                "id": "task-view",
-                "file": "task-collaboration/task-view.md"
             }
         ]
     },
     {
-        "category": "Project Management",
+        "category": "Work Map",
         "pages": [
-            {
-                "title": "Task Groups",
-                "id": "task-groups",
-                "file": "project-management/task-groups.md"
-            },
-            {
-                "title": "Project Templates",
-                "id": "templates",
-                "file": "project-management/templates.md"
-            },
-            {
-                "title": "Project Setup",
-                "id": "setup",
-                "file": "project-management/setup.md"
-            },
-            {
-                "title": "Integration & Coefficients",
-                "id": "integration",
-                "file": "project-management/integration.md"
-            },
-            {
-                "title": "Star & Share",
-                "id": "follow-share",
-                "file": "project-management/follow-share.md"
-            },
-            {
-                "title": "Project View",
-                "id": "project-view",
-                "file": "project-management/project-view.md"
-            },
-            {
-                "title": "Gantt Chart",
-                "id": "gantt",
-                "file": "project-management/gantt.md"
-            },
             {
                 "title": "WBS Map",
                 "id": "mind-map",
                 "file": "project-management/wbs-map.md"
             },
             {
-                "title": "Process Map",
-                "id": "process-network",
-                "file": "project-management/process-map.md"
-            },
-            {
-                "title": "Project Files",
-                "id": "files",
-                "file": "project-management/files.md"
-            },
-            {
-                "title": "Overview & Milestones",
-                "id": "overview",
-                "file": "project-management/overview.md"
+                "title": "Flow Map",
+                "id": "flow-map",
+                "file": "project-management/flow-map.md"
             }
         ]
     },
     {
-        "category": "Advanced",
+        "category": "Project",
         "pages": [
             {
-                "title": "Dashboard",
-                "id": "charts",
-                "file": "advanced/charts.md"
+                "title": "Project Setup",
+                "id": "setup",
+                "file": "project-management/setup.md"
             },
             {
-                "title": "Team Work Calendar",
-                "id": "calendar",
-                "file": "advanced/calendar.md"
-            },
-            {
-                "title": "Work Reports",
-                "id": "reports",
-                "file": "advanced/reports.md"
-            },
+                "title": "Project View",
+                "id": "project-view",
+                "file": "project-management/project-view.md"
+            }
+        ]
+    },
+    {
+        "category": "Timeline",
+        "pages": [
             {
                 "title": "Timeline",
                 "id": "logs",
                 "file": "advanced/logs.md"
-            },
-            {
-                "title": "Approvals",
-                "id": "approvals",
-                "file": "advanced/approvals.md"
             }
         ]
     },
@@ -163,19 +93,9 @@
                 "file": "team-setting/permissions.md"
             },
             {
-                "title": "Work Handover",
-                "id": "handover",
-                "file": "team-setting/handover.md"
-            },
-            {
                 "title": "Labels",
                 "id": "labels",
                 "file": "team-setting/labels.md"
-            },
-            {
-                "title": "Enterprise Calendar",
-                "id": "ent-calendar",
-                "file": "team-setting/ent-calendar.md"
             },
             {
                 "title": "Notifications",

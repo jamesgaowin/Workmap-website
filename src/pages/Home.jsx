@@ -1,13 +1,30 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle, Zap, Shield, BarChart, Users, ChevronRight } from 'lucide-react';
+import { CheckCircle, Zap, BarChart, Users, Network, CalendarClock, Timer, Sparkles } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import HeroBg from '../assets/hero-bg-flow.svg';
-import HeroFg from '../assets/hero-fg-mindmap.svg';
+import { useFocusingFloat } from '../context/FocusingFloatContext';
+
+const APP_SIGNIN = 'https://workmap.aim.link/signin';
 
 const Home = () => {
     const [activeTab, setActiveTab] = useState(0);
+    const [heroActiveShot, setHeroActiveShot] = useState(null); // 'wbs' | 'flow' | null
     const { theme } = useTheme();
+    const { compact: focusCompact, setCompact: setFocusCompact, expandRequestId } = useFocusingFloat();
+    const FOCUSING_TAB = 2;
+
+    useEffect(() => {
+        if (expandRequestId <= 0) return;
+        setActiveTab(FOCUSING_TAB);
+        const section = document.getElementById('features');
+        section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, [expandRequestId]);
+
+    useEffect(() => {
+        if (activeTab !== FOCUSING_TAB && !focusCompact) {
+            setFocusCompact(true);
+        }
+    }, [activeTab, focusCompact, setFocusCompact]);
 
     const industries = [
         { name: "R&D Teams", icon: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgz9ecvQYo7t-WuAI.svg" },
@@ -18,59 +35,90 @@ const Home = () => {
         { name: "Technology & IT", icon: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgz9ecvQYorLHc_gM.svg" },
     ];
 
-    const trustLogos = [
-        "https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgkNucvQYoqIGatQYw6AI4XQ.png",
-        "https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgkNucvQYowon4-gYwyAE4lAE.png",
-        "https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgkNucvQYo-Lj4igMw4AM4oAE.png",
-        "https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgkNucvQYopPSguQEw8AE4hwE.png",
-        "https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgkNucvQYokYy3sQQwgAE4qAE.png",
-        "https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgkNucvQYoqKuU5QQwkAM4VQ.png",
-        "https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgkNucvQYoxPHIwQIwkAE4qgE.png",
-        "https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgkNucvQYowpuBkwMwuAM4pgE.png",
-        "https://31701441.s21i.faiusr.com/4/ABUIABAEGAAgkNucvQYov7DLbDCYAjikAQ.png",
+    const whyCards = [
+        {
+            color: '#818cf8',
+            title: "WBS map",
+            desc: "Decompose goals into phases, streams & tasks",
+            longDesc: "Hierarchy-first planning with Auto layout, assignees and date tags on nodes, then publish into Projects—or revise with AI on the same canvas.",
+            icon: Network
+        },
+        {
+            color: '#fb923c',
+            title: "Flow map",
+            desc: "Same plan on a week / day time grid",
+            longDesc: "Bars sit on a real calendar axis with section color wash, dependency arcs, Now line, and Tidy that reflows without rewriting content.",
+            icon: CalendarClock
+        },
+        {
+            color: '#f59e0b',
+            title: "Focusing",
+            desc: "Make every minute count",
+            longDesc: "Analog dial with FOCUS / BREAK lengths, pause / reset, moment notes, plus full float or mini modes—try the live demo on this page.",
+            icon: Timer
+        },
+        {
+            color: '#a78bfa',
+            title: "AI Work Map",
+            desc: "Generate, then revise in place",
+            longDesc: "Describe goals and standards; expand a full map. Keep asking AI to revise—History keeps prior versions while you stay on canvas.",
+            icon: Sparkles
+        },
+        {
+            color: '#60a5fa',
+            title: "One plan, three lenses",
+            desc: "WBS ↔ Flow ↔ Focus without retyping",
+            longDesc: "Structure, timing, and deep work share the same tasks—switch lenses instead of rebuilding the plan in another tool.",
+            icon: Users
+        }
     ];
 
     const featureTabs = [
         {
-            title: "Mind Map",
-            icon: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgzNucvQYo3NLnvgI.svg",
-            heading: "Visualize and Plan with Mind Maps",
-            bullets: ["Collaborate seamlessly with dynamic mind maps.", "Turn ideas into actionable tasks with one click.", "Simplify complex project workflows for your team."],
-            video: "https://31701441.s21i.faiusr.com/58/ABUIABA6GAAgkdycvQYo-dej5AQ.mp4"
+            title: "WBS map",
+            icon: Network,
+            heading: "Break the work down—before you schedule it",
+            bullets: [
+                "Phases → streams → tasks with clear parent / child structure and Auto layout when trees get dense.",
+                "Put ownership and timing on nodes (@assignee, start–due tags) while you still outline.",
+                "Generate from AI prompts or build by hand; revise with “Ask AI…” and keep History—then publish into a Project."
+            ],
+            image: "/images/marketing/hero-wbs.png?v=hires"
         },
         {
-            title: "Project Templates",
-            icon: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgzNucvQYoisKz8AI.svg",
-            heading: "Jumpstart Projects with Smart Templates",
-            bullets: ["Access industry-proven templates designed for diverse scenarios.", "Save time and reduce errors with built-in best practices.", "Customize templates to fit your team’s workflow."],
-            video: "https://31701441.s21i.faiusr.com/58/ABUIABA6GAAgvdycvQYovNyLDw.mp4"
+            title: "Flow map",
+            icon: CalendarClock,
+            heading: "Arrange the same plan on a trusted time grid",
+            bullets: [
+                "Place stream frames and task bars on week or day columns—length and position show duration at a glance.",
+                "Section color wash and curved dependency links keep phases and blockers readable across the timeline.",
+                "Tidy canvas, zoom grain, and Now orientation so long plans stay honest—no stitching screenshots, one continuous canvas."
+            ],
+            image: "/images/marketing/hero-flow.png?v=hires"
         },
         {
-            title: "Project Views",
-            icon: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgzNucvQYo-_WZ0AY.svg",
-            heading: "See the Big Picture with Custom Views",
-            bullets: ["Choose from Gantt charts, Kanban boards, and tables.", "Get real-time updates on project progress and deadlines.", "Adjust views to match your team’s work style."],
-            video: "https://31701441.s21v.faiusr.com/58/ABUIABA6GAAg7Y2ovQYo2quWag.mp4"
-        },
-        {
-            title: "Integrated Tools",
-            icon: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgzNucvQYo-MuVqwE.svg",
-            heading: "One Platform, Every Tool You Need",
-            bullets: ["Manage tasks, documents, and communication in one place.", "Eliminate tool switching and streamline workflows.", "Keep your entire team aligned and focused."],
-            video: "https://31701441.s21v.faiusr.com/58/ABUIABA6GAAgku2xvQYorP7zfg.mp4"
+            title: "Focusing",
+            icon: Timer,
+            heading: "Protect deep work on the task in hand",
+            bullets: [
+                "Bind Focusing to a Todo task; set FOCUS and BREAK lengths on one slider.",
+                "Watch remaining and elapsed on the dial; pause, resume, reset, or leave a moment note.",
+                "Switch full float ↔ mini so the clock stays with you while the map or list stays open—try it live here (demo only, nothing saved)."
+            ],
+            image: null
         }
     ];
 
     return (
         <div style={{ overflowX: 'hidden' }}>
             <section style={{
-                paddingTop: '10rem',
+                /* Was 10rem; ~1/3, but keep enough clearance under fixed nav */
+                paddingTop: 'max(4.75rem, calc(10rem / 3))',
                 paddingBottom: '3rem',
                 position: 'relative',
                 background: theme === 'dark' ? 'var(--color-bg)' : '#ffffff',
                 overflow: 'hidden'
             }}>
-                {/* Background Decorative Elements */}
                 <div style={{ position: 'absolute', top: '10%', left: '5%', width: 'clamp(200px, 30vw, 300px)', height: 'clamp(200px, 30vw, 300px)', borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%)', filter: 'blur(60px)', animation: 'float 8s ease-in-out infinite', zIndex: 0 }} />
                 <div style={{ position: 'absolute', bottom: '10%', right: '5%', width: 'clamp(250px, 40vw, 400px)', height: 'clamp(250px, 40vw, 400px)', borderRadius: '50%', background: 'radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)', filter: 'blur(60px)', animation: 'float 10s ease-in-out infinite 2s', zIndex: 0 }} />
 
@@ -80,7 +128,7 @@ const Home = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             style={{
-                                fontSize: 'clamp(2rem, 6vw, 4.5rem)', // Reduced min size
+                                fontSize: 'clamp(2rem, 6vw, 4.5rem)',
                                 fontWeight: 800,
                                 lineHeight: 1.15,
                                 marginBottom: '1.5rem',
@@ -94,36 +142,103 @@ const Home = () => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1, transition: { delay: 0.3 } }}
                             style={{
-                                fontSize: 'clamp(0.9rem, 2vw, 1.25rem)', // Reduced min size
+                                fontSize: 'clamp(0.9rem, 2vw, 1.25rem)',
                                 color: 'var(--color-text-muted)',
                                 marginBottom: '2.5rem',
-                                lineHeight: 1.6,
-                                maxWidth: '600px',
+                                lineHeight: 1.7,
+                                maxWidth: '720px',
                                 margin: '0 auto 2.5rem'
                             }}
                         >
-                            The all-in-one platform<br />to make your project <span style={{ color: 'var(--color-text)', fontWeight: 700 }}>Efficient</span> and <span style={{ color: 'var(--color-text)', fontWeight: 700 }}>Profitable</span>.
+                            <strong style={{ color: 'var(--color-text)' }}>aim.link</strong> helps teams
+                            <br />
+                            decompose on <strong style={{ color: 'var(--color-text)', fontWeight: 700 }}>WBS map</strong>,
+                            {' '}arrange on <strong style={{ color: 'var(--color-text)', fontWeight: 700 }}>Flow map</strong>,
+                            {' '}and focus with <strong style={{ color: 'var(--color-text)', fontWeight: 700 }}>Focusing</strong>—
+                            <br />
+                            three capabilities for project plan.
                         </motion.p>
 
                         <motion.div
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.5 }}
-                            style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '5rem', flexWrap: 'wrap' }}
+                            style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3rem', flexWrap: 'wrap' }}
                         >
-                            <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
+                            <a href={APP_SIGNIN} className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
                                 Get Started Free
                             </a>
                             <a href="#features" className="btn btn-outline" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
-                                Watch Demo
+                                See WBS, Flow & Focusing
                             </a>
                         </motion.div>
 
-                        <div style={{ marginBottom: '5rem' }}>
+                        <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', width: '100%', marginBottom: '4rem' }}>
+                            <motion.div
+                                initial={{ opacity: 0, y: 40 }}
+                                animate={{ opacity: 1, y: 0, transition: { delay: 0.65, duration: 0.8 } }}
+                                className="hero-shot-stack"
+                            >
+                                <motion.div
+                                    className={`hero-shot-stack__back${heroActiveShot === 'wbs' ? ' is-active' : ''}`}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{
+                                        opacity: 1,
+                                        y: heroActiveShot === 'wbs' ? -12 : 0,
+                                        scale: heroActiveShot === 'wbs' ? 1.04 : 1,
+                                        zIndex: heroActiveShot === 'wbs' ? 8 : 1,
+                                    }}
+                                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                                    onHoverStart={() => setHeroActiveShot('wbs')}
+                                    onHoverEnd={() => setHeroActiveShot((s) => (s === 'wbs' ? null : s))}
+                                    onTapStart={() => setHeroActiveShot('wbs')}
+                                    onTapCancel={() => setHeroActiveShot((s) => (s === 'wbs' ? null : s))}
+                                    onPointerLeave={() => setHeroActiveShot((s) => (s === 'wbs' ? null : s))}
+                                >
+                                    <img
+                                        className="product-shot"
+                                        src="/images/marketing/hero-wbs.png?v=hires"
+                                        alt="WBS map — Project_Plan_Generated breakdown"
+                                        width={3290}
+                                        height={1916}
+                                        decoding="async"
+                                        draggable={false}
+                                    />
+                                </motion.div>
+                                <motion.div
+                                    className={`hero-shot-stack__front${heroActiveShot === 'flow' ? ' is-active' : ''}`}
+                                    initial={{ opacity: 0, y: 16 }}
+                                    animate={{
+                                        opacity: 1,
+                                        y: heroActiveShot === 'flow' ? -12 : 0,
+                                        scale: heroActiveShot === 'flow' ? 1.04 : 1,
+                                        zIndex: heroActiveShot === 'flow' ? 8 : 2,
+                                    }}
+                                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                                    onHoverStart={() => setHeroActiveShot('flow')}
+                                    onHoverEnd={() => setHeroActiveShot((s) => (s === 'flow' ? null : s))}
+                                    onTapStart={() => setHeroActiveShot('flow')}
+                                    onTapCancel={() => setHeroActiveShot((s) => (s === 'flow' ? null : s))}
+                                    onPointerLeave={() => setHeroActiveShot((s) => (s === 'flow' ? null : s))}
+                                >
+                                    <img
+                                        className="product-shot"
+                                        src="/images/marketing/hero-flow.png?v=hires"
+                                        alt="Flow map Schedule — streams on a week timeline"
+                                        width={3290}
+                                        height={1916}
+                                        decoding="async"
+                                        draggable={false}
+                                    />
+                                </motion.div>
+                            </motion.div>
+                        </div>
+
+                        <div style={{ marginBottom: '2rem' }}>
                             <motion.p
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                transition={{ delay: 0.6 }}
+                                transition={{ delay: 0.75 }}
                                 style={{
                                     fontSize: '0.85rem',
                                     fontWeight: 600,
@@ -133,103 +248,57 @@ const Home = () => {
                                     letterSpacing: '0.1em'
                                 }}
                             >
-                                Trusted by teams in
+                                Built for teams in
                             </motion.p>
                             <div
                                 style={{
                                     display: 'flex',
                                     flexWrap: 'nowrap',
-                                    justifyContent: 'flex-start', // Align start to allow scrolling from left
+                                    justifyContent: 'flex-start',
                                     gap: '1rem',
-                                    maxWidth: '100vw', // constrained to viewport
-                                    margin: '0 -1.5rem', // Negative margin to break out of container padding
-                                    padding: '0 1.5rem 1.5rem', // Add padding for scroll bar space and alignment
-                                    overflowX: 'auto', // Enable scrolling
+                                    maxWidth: '100vw',
+                                    margin: '0 -1.5rem',
+                                    padding: '0 1.5rem 1.5rem',
+                                    overflowX: 'auto',
                                     WebkitOverflowScrolling: 'touch',
-                                    scrollbarWidth: 'none', // Hide scrollbar for cleaner look
+                                    scrollbarWidth: 'none',
                                     msOverflowStyle: 'none'
                                 }}
                             >
-                                {/* Spacer for centering sensation on desktop if needed, or just standard list */}
                                 <div style={{ flex: '0 0 auto', width: 'max(0px, calc(50% - 600px))' }} />
                                 {industries.map((industry, i) => (
                                     <motion.div
                                         key={i}
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: 0.7 + (0.05 * i), duration: 0.5 }}
+                                        transition={{ delay: 0.85 + (0.05 * i), duration: 0.5 }}
                                         whileHover={{ y: -5, scale: 1.05 }}
                                         className="glass"
                                         style={{
-                                            flex: '1 1 0px', // Flex items to share space equally
-                                            minWidth: '120px', // Slightly wider to fit text
-                                            maxWidth: '160px', // Cap width
-                                            padding: '0.75rem 0.25rem', // Compact padding
+                                            flex: '1 1 0px',
+                                            minWidth: '120px',
+                                            maxWidth: '160px',
+                                            padding: '0.75rem 0.25rem',
                                             borderRadius: '1rem',
                                             textAlign: 'center',
                                             display: 'flex',
                                             flexDirection: 'column',
                                             alignItems: 'center',
-                                            gap: '0.4rem', // Reduced gap
+                                            gap: '0.4rem',
                                             transition: 'all 0.3s ease'
                                         }}
                                     >
                                         <img src={industry.icon} alt={industry.name} style={{ width: '30px', height: '30px' }} />
                                         <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-text-muted)', lineHeight: 1.2 }}>{industry.name}</div>
                                     </motion.div>
-
                                 ))}
                             </div>
                         </div>
-
-                        <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', width: '100%' }}>
-                            <motion.div
-                                initial={{ opacity: 0, y: 40 }}
-                                animate={{ opacity: 1, y: 0, transition: { delay: 0.8, duration: 0.8 } }}
-
-                                style={{ position: 'relative', width: '100%', maxWidth: '1100px', margin: '0 auto' }}
-                            >
-                                {/* Background - Flow Network (Shrunk & Blurred) */}
-                                <div style={{ display: 'flex', justifyContent: 'center' }}>
-                                    <img
-                                        src={HeroBg}
-                                        alt=""
-                                        style={{
-                                            width: '70%',
-                                            height: 'auto',
-                                            borderRadius: '1rem',
-                                            opacity: 0.5,
-                                            boxShadow: '0 20px 60px rgba(0,0,0,0.1)'
-                                        }}
-                                    />
-                                </div>
-
-                                {/* Foreground - Mind Map (Original Size & Tilted) */}
-                                <div
-                                    className="hero-mindmap-img"
-                                    style={{
-                                        zIndex: 2,
-                                        filter: 'drop-shadow(0 30px 60px rgba(0,0,0,0.3))'
-                                        // Positioning handled by CSS class now
-                                    }}
-                                >
-                                    <motion.img
-                                        initial={{ opacity: 0, scale: 0.8, rotate: 0 }}
-                                        animate={{ opacity: 1, scale: 1, rotate: 6 }}
-                                        transition={{ delay: 1.0, duration: 0.6 }}
-                                        src={HeroFg}
-                                        alt="Mind Map Overlay"
-                                        style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
-                                    />
-                                </div>
-                            </motion.div>
-                        </div>
                     </div>
                 </div>
-            </section >
+            </section>
 
-            {/* Why Choose Section - Updated with accurate icons */}
-            < motion.section
+            <motion.section
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -239,10 +308,11 @@ const Home = () => {
                 <div className="container">
                     <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
                         <h2 style={{ fontSize: 'clamp(1.75rem, 5vw, 2.5rem)', marginBottom: '1rem' }}>Why Choose <span className="text-gradient">aim.link</span>?</h2>
-                        <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem' }}>Trusted by 2,000+ teams worldwide</p>
+                        <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem' }}>
+                            WBS map for breakdown. Flow map for schedule &amp; sequence. Focusing for deep work.
+                        </p>
                     </div>
 
-                    {/* Scrolling Marquee Container */}
                     <div style={{
                         position: 'relative',
                         width: '100%',
@@ -260,57 +330,14 @@ const Home = () => {
                             }}
                             style={{
                                 display: 'flex',
-                                gap: '1.5rem', // Reduced gap for mobile
+                                gap: '1.5rem',
                                 width: 'max-content',
-                                paddingLeft: '1rem' // Reduced offset
+                                paddingLeft: '1rem'
                             }}
                         >
                             {[...Array(2)].map((_, setIndex) => (
                                 <React.Fragment key={setIndex}>
-                                    {[
-                                        {
-                                            color: '#818cf8',
-                                            title: "AI Insights",
-                                            desc: "Smarter Planning, Better Results",
-                                            longDesc: "Leverage predictive analytics to anticipate risks and optimize resource allocation automatically.",
-                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgrtucvQYohZCM9AI.svg"
-                                        },
-                                        {
-                                            color: '#2dd4bf',
-                                            title: "Dynamic Tools",
-                                            desc: "Visualize and Execute Seamlessly",
-                                            longDesc: "Switch between Mind Map, Gantt, and Kanban views instantly to suit your workflow preference.",
-                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgrducvQYo6LGjgAM.svg"
-                                        },
-                                        {
-                                            color: '#f472b6',
-                                            title: "SME Focus",
-                                            desc: "Tailored for Your Industry",
-                                            longDesc: "Built-in templates and best practices designed to help startups and SMEs scale operations effortlessly.",
-                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgs9ucvQYoiPD5zQE.svg"
-                                        },
-                                        {
-                                            color: '#fb923c',
-                                            title: "Global Collaboration",
-                                            desc: "Break Language Barriers",
-                                            longDesc: "Break down communication barriers with real-time translation and multi-timezone scheduling.",
-                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgrtucvQYo9vzLywU.svg"
-                                        },
-                                        {
-                                            color: '#4ade80',
-                                            title: "Custom Integrations",
-                                            desc: "Flexible and Compatible",
-                                            longDesc: "Seamlessly connect with your existing tech stack through our robust API and native integrators.",
-                                            img: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgr9ucvQYowcDgkQc.svg"
-                                        },
-                                        {
-                                            color: '#60a5fa',
-                                            title: "Enterprise Security",
-                                            desc: "Your Data, Fully Protected",
-                                            longDesc: "SOC2 Type II certified with end-to-end encryption to ensure your data remains completely secure.",
-                                            icon: Shield
-                                        }
-                                    ].map((card, i) => (
+                                    {whyCards.map((card, i) => (
                                         <motion.div
                                             key={`${setIndex}-${i}`}
                                             className="glass"
@@ -318,23 +345,23 @@ const Home = () => {
                                             initial="rest"
                                             animate="rest"
                                             style={{
-                                                width: '240px', // Reduced width for mobile
+                                                width: '240px',
                                                 flexShrink: 0,
                                                 borderRadius: '1.5rem',
-                                                padding: '1.25rem', // Reduced padding
+                                                padding: '1.25rem',
                                                 textAlign: 'left',
                                                 background: `linear-gradient(135deg, ${card.color}08 0%, transparent 100%)`,
                                                 border: `1px solid ${card.color}30`,
                                                 display: 'flex',
                                                 flexDirection: 'column',
-                                                gap: '0.75rem', // Reduced gap
+                                                gap: '0.75rem',
                                                 cursor: 'pointer',
                                                 position: 'relative',
                                                 overflow: 'hidden'
                                             }}
                                         >
                                             <div style={{
-                                                width: '40px', // Smaller icon container
+                                                width: '40px',
                                                 height: '40px',
                                                 borderRadius: '0.75rem',
                                                 background: `${card.color}15`,
@@ -343,17 +370,11 @@ const Home = () => {
                                                 justifyContent: 'center',
                                                 color: card.color
                                             }}>
-                                                {card.img ? (
-                                                    <img src={card.img} alt={card.title} style={{ width: '60%', height: '60%', objectFit: 'contain' }} />
-                                                ) : (
-                                                    <card.icon size={24} />
-                                                )}
+                                                <card.icon size={22} />
                                             </div>
                                             <div>
                                                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: card.color, marginBottom: '0.25rem' }}>{card.title}</h3>
                                                 <p style={{ fontSize: '0.8rem', lineHeight: '1.4', color: 'var(--color-text-muted)', margin: 0 }}>{card.desc}</p>
-
-                                                {/* Hover Reveal Content */}
                                                 <motion.div
                                                     variants={{
                                                         rest: { height: 0, opacity: 0, marginTop: 0 },
@@ -373,49 +394,18 @@ const Home = () => {
                         </motion.div>
                     </div>
 
-                    {/* Trusted Partners Section */}
-                    <div style={{ marginTop: '8rem' }}>
-                        <h3 style={{ textAlign: 'center', fontSize: '1.25rem', fontWeight: 600, color: 'var(--color-text-muted)', marginBottom: '3rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Trusted by Leading Organizations</h3>
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                            style={{
-                                display: 'flex',
-                                flexWrap: 'wrap',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                gap: '3rem 4rem',
-                                padding: '2rem'
-                            }}
-                        >
-                            {trustLogos.map((logo, i) => (
-                                <motion.img
-                                    key={i}
-                                    src={logo}
-                                    alt={`Partner ${i + 1}`}
-                                    initial={{ opacity: 0, scale: 0.8 }}
-                                    whileInView={{ opacity: 1, scale: 1 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: i * 0.05, duration: 0.3 }}
-                                    whileHover={{ scale: 1.1 }}
-                                    style={{
-                                        height: '40px',
-                                        maxWidth: '140px',
-                                        objectFit: 'contain',
-                                        transition: 'all 0.3s ease',
-                                        cursor: 'pointer'
-                                    }}
-                                />
-                            ))}
-                        </motion.div>
+                    <div style={{ marginTop: '5rem', textAlign: 'center', maxWidth: '720px', marginLeft: 'auto', marginRight: 'auto' }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--color-text-muted)', marginBottom: '1rem', letterSpacing: '0.04em' }}>
+                            Platform partner
+                        </h3>
+                        <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
+                            Vertical apps such as <strong style={{ color: 'var(--color-text)' }}>Vouchap</strong> run on the aim.link platform—see the footer for details.
+                        </p>
                     </div>
                 </div>
-            </motion.section >
+            </motion.section>
 
-            {/* Features Tabs Section */}
-            < motion.section
+            <motion.section
                 id="features"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -424,9 +414,16 @@ const Home = () => {
                 style={{ padding: '6rem 0', background: 'var(--color-bg)' }}
             >
                 <div className="container">
-                    <div style={{ textAlign: 'center', marginBottom: '2.5rem', maxWidth: '700px', margin: '0 auto 2.5rem' }}>
-                        <h2 style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', marginBottom: '0.75rem', fontWeight: 800 }}>All-in-One Platform</h2>
-                        <p style={{ fontSize: '1.15rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>Simplify Complex Projects with Intuitive Tools</p>
+                    <div style={{ textAlign: 'center', marginBottom: '2.5rem', maxWidth: '720px', margin: '0 auto 2.5rem' }}>
+                        <h2 style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', marginBottom: '0.75rem', fontWeight: 800, lineHeight: 1.2 }}>
+                            Three capabilities.<br />
+                            <a href={APP_SIGNIN.replace('/signin', '')} style={{ color: 'inherit', textDecoration: 'none' }}>
+                                Workmap.aim.link
+                            </a>
+                        </h2>
+                        <p style={{ fontSize: '1.15rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
+                            Decompose on WBS map, arrange on Flow map, protect deep work with Focusing—product shots for maps, live Focusing float you can try.
+                        </p>
                     </div>
 
                     <div className="feature-tabs-container" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
@@ -453,18 +450,18 @@ const Home = () => {
                                     boxShadow: activeTab === i ? '0 10px 30px -5px rgba(99,102,241,0.6)' : 'none'
                                 }}
                             >
-                                <img src={tab.icon} alt="" style={{ width: '22px', height: '22px', filter: activeTab === i ? 'brightness(0) invert(1)' : 'none' }} />
+                                <tab.icon size={20} />
                                 <span className="feature-tab-label">{tab.title}</span>
                             </motion.button>
                         ))}
                     </div>
 
                     <div className="glass grid-responsive" style={{
-                        padding: 'clamp(1.25rem, 3vw, 3rem)', // Reduced padding
+                        padding: 'clamp(1.25rem, 3vw, 3rem)',
                         borderRadius: '2rem',
                         border: '1px solid rgba(255, 255, 255, 0.08)',
                         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.3)',
-                        alignItems: 'center',
+                        alignItems: 'flex-start',
                         overflow: 'hidden'
                     }}>
                         <AnimatePresence mode="wait">
@@ -477,7 +474,7 @@ const Home = () => {
                                 drag="x"
                                 dragConstraints={{ left: 0, right: 0 }}
                                 dragElastic={0.2}
-                                onDragEnd={(e, { offset, velocity }) => {
+                                onDragEnd={(e, { offset }) => {
                                     const swipeSensitivity = 50;
                                     if (offset.x < -swipeSensitivity) {
                                         if (activeTab < featureTabs.length - 1) setActiveTab(activeTab + 1);
@@ -487,7 +484,7 @@ const Home = () => {
                                 }}
                                 style={{ touchAction: 'pan-y' }}
                             >
-                                <h3 style={{ fontSize: 'clamp(1.25rem, 4vw, 2.25rem)', marginBottom: '1rem', lineHeight: 1.2, fontWeight: 700, whiteSpace: 'nowrap' }}>{featureTabs[activeTab].heading}</h3>
+                                <h3 style={{ fontSize: 'clamp(1.25rem, 4vw, 2.25rem)', marginBottom: '1rem', lineHeight: 1.2, fontWeight: 700 }}>{featureTabs[activeTab].heading}</h3>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                                     {featureTabs[activeTab].bullets.map((bullet, i) => (
                                         <motion.div
@@ -495,7 +492,7 @@ const Home = () => {
                                             initial={{ opacity: 0, x: -10 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: i * 0.1 }}
-                                            style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 1.4 }} // Compact text
+                                            style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: 1.4 }}
                                         >
                                             <div style={{ color: 'var(--color-primary)', flexShrink: 0, marginTop: '0.1rem' }}><CheckCircle size={18} /></div>
                                             <span>{bullet}</span>
@@ -503,27 +500,62 @@ const Home = () => {
                                     ))}
                                 </div>
                                 <div style={{ marginTop: '1.5rem' }}>
-                                    <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem' }}>Start Using Now</a>
+                                    <a href={APP_SIGNIN} className="btn btn-primary" style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem' }}>Open workmap.aim.link</a>
                                 </div>
                             </motion.div>
                         </AnimatePresence>
 
                         <motion.div
-                            key={`video-${activeTab}`}
+                            key={`panel-${activeTab}`}
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.5 }}
-                            style={{ borderRadius: '1.5rem', overflow: 'hidden', boxShadow: '0 30px 60px rgba(0,0,0,0.3)', border: '1px solid var(--glass-border)' }}
+                            style={
+                                activeTab === FOCUSING_TAB
+                                    ? {
+                                        display: 'flex',
+                                        justifyContent: 'center',
+                                        alignItems: 'flex-start',
+                                        minHeight: focusCompact ? 120 : 640,
+                                        background: 'transparent',
+                                        border: 'none',
+                                        boxShadow: 'none',
+                                    }
+                                    : {
+                                        borderRadius: '12px',
+                                        overflow: 'visible',
+                                        background: 'transparent',
+                                        boxShadow: 'none',
+                                        border: 'none',
+                                    }
+                            }
                         >
-                            <video key={featureTabs[activeTab].video} src={featureTabs[activeTab].video} autoPlay muted loop playsInline style={{ width: '100%', display: 'block' }} />
+                            {activeTab === FOCUSING_TAB ? (
+                                <div style={{ width: '100%' }}>
+                                    {focusCompact ? (
+                                        <p className="wm-focus-slot-hint">
+                                            Mini Focusing is floating at the corner.
+                                            <br />
+                                            Use the expand icon to return here.
+                                        </p>
+                                    ) : null}
+                                    <div id="wm-focusing-embed" style={{ width: '100%' }} />
+                                </div>
+                            ) : (
+                                <img
+                                    className="product-shot product-shot--feature"
+                                    src={featureTabs[activeTab].image}
+                                    alt={featureTabs[activeTab].title}
+                                    width={3290}
+                                    height={1916}
+                                    decoding="async"
+                                />
+                            )}
                         </motion.div>
                     </div>
                 </div>
-            </motion.section >
+            </motion.section>
 
-
-
-            {/* Trusted by Teams Worldwide Section */}
             <motion.section
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -533,32 +565,32 @@ const Home = () => {
             >
                 <div className="container">
                     <div style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '800px', margin: '0 auto 4rem' }}>
-                        <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBottom: '1rem', fontWeight: 800 }}>Trusted by Teams Worldwide</h2>
-                        <p style={{ fontSize: '1.15rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>Empowering Teams to Deliver Better, Faster, and Smarter</p>
+                        <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBottom: '1rem', fontWeight: 800 }}>How teams use the trio</h2>
+                        <p style={{ fontSize: '1.15rem', color: 'var(--color-text-muted)', lineHeight: 1.6 }}>Breakdown → arrangement → focused execution.</p>
                     </div>
 
                     <div className="testimonial-grid">
                         {[
                             {
-                                quote: "aim.link has completely transformed how we approach complex projects. The dynamic mind maps and customizable views help our team stay aligned and focused at every stage.",
-                                title: "Improve Project Clarity",
-                                author: "Emily Chen",
-                                role: "Project Manager",
+                                quote: "We sketch phases and streams on WBS until the scope feels right—Auto layout and AI revise keep the tree readable without starting over.",
+                                title: "Decompose on WBS map",
+                                author: "Program lead",
+                                role: "Scope",
                                 color: "#818cf8"
                             },
                             {
-                                quote: "Since adopting aim.link, we've cut down on repetitive tasks by automating project workflows. Our team can now concentrate on innovation rather than admin work.",
-                                title: "Boost Efficiency",
-                                author: "David Lee",
-                                role: "R&D Manager",
+                                quote: "Flow map puts the same streams on a week grid—length and position show duration, and dependency arcs keep blockers visible.",
+                                title: "Arrange on Flow map",
+                                author: "Delivery manager",
+                                role: "Timing",
                                 color: "#fb923c"
                             },
                             {
-                                quote: "With aim.link’s real-time dashboards and AI-driven insights, we’ve accelerated our product development cycles and reduced project delays significantly.",
-                                title: "Deliver Faster",
-                                author: "Sophia Martinez",
-                                role: "Operations Director",
-                                color: "#34d399"
+                                quote: "When it’s time to execute, Focusing binds to the task, tracks focused minutes, and lets us note the moment—without leaving the work.",
+                                title: "Execute with Focusing",
+                                author: "IC / lead",
+                                role: "Deep work",
+                                color: "#f59e0b"
                             }
                         ].map((testimonial, i) => (
                             <motion.div
@@ -569,13 +601,13 @@ const Home = () => {
                                 transition={{ delay: i * 0.1, duration: 0.5 }}
                                 className="glass testimonial-card"
                                 style={{
-                                    borderRadius: '1rem', // Smaller radius
+                                    borderRadius: '1rem',
                                     border: `1px solid ${testimonial.color}30`,
                                     background: `linear-gradient(145deg, ${testimonial.color}05 0%, transparent 100%)`,
-                                    padding: '1.25rem', // Tight padding
+                                    padding: '1.25rem',
                                     display: 'flex',
-                                    flexDirection: 'column', // Stack vertically
-                                    gap: '0.75rem' // Tight gap
+                                    flexDirection: 'column',
+                                    gap: '0.75rem'
                                 }}
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -601,9 +633,8 @@ const Home = () => {
                         ))}
                     </div>
                 </div>
-            </motion.section >
+            </motion.section>
 
-            {/* Powerful and Affordable Project Section */}
             <motion.section
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -612,63 +643,63 @@ const Home = () => {
                 style={{ padding: '6rem 0', background: 'var(--color-surface)' }}
             >
                 <div className="container">
-                    <div className="grid-responsive">
-                        <div>
-                            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', marginBottom: '1.5rem', lineHeight: 1.1, fontWeight: 800 }}>
-                                Powerful and Affordable<br />
-                                Project Management<br />
-                                <span className="text-gradient">for Every Team</span>
-                            </h2>
-                            <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
-                                <strong style={{ fontWeight: 800, color: 'var(--color-text)' }}>aim.link</strong> empowers teams of all sizes to simplify workflows, collaborate seamlessly, and tackle even the most complex projects—all at an affordable price. Unlock your team’s full potential with tools designed to grow with you.
-                            </p>
-                            <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
-                                Get Started
-                            </a>
-                        </div>
+                    <div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center' }}>
+                        <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', marginBottom: '1.5rem', lineHeight: 1.1, fontWeight: 800 }}>
+                            Plan once.<br />
+                            Arrange with intent.<br />
+                            <span className="text-gradient">Make every minute count.</span>
+                        </h2>
+                        <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
+                            <strong style={{ fontWeight: 800, color: 'var(--color-text)' }}>aim.link</strong> centers work on
+                            WBS map, Flow map, and Focusing—so scope, schedule, and deep work stay in one place.
+                            Try the live Focusing float in Features above, then open{' '}
+                            <strong style={{ color: 'var(--color-text)' }}>workmap.aim.link</strong>.
+                        </p>
+                        <a href={APP_SIGNIN} className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.05rem' }}>
+                            Get Started
+                        </a>
+                    </div>
 
-                        <div className="grid-responsive" style={{ gap: '1.5rem', alignItems: 'start' }}>
-                            {[
-                                { title: "Flexible and Scalable", desc: "Built for Adaptability and Growth", icon: BarChart },
-                                { title: "Seamless Collaboration", desc: "Empower Smarter Teamwork Anywhere", icon: Users },
-                                { title: "Cost-Effective", desc: "Affordable Pricing, Premium Features", icon: Zap }, // Reusing Zap as a placeholder for value/cost
-                                { title: "Tailored Solutions", desc: "Custom Solutions for Your Business", icon: Shield }
-                            ].map((feature, i) => (
-                                <motion.div
-                                    key={i}
-                                    whileHover={{ y: -5 }}
-                                    className="glass"
-                                    style={{
-                                        padding: '1.25rem', // Reduced padding
-                                        borderRadius: '1rem',
-                                        textAlign: 'left',
-                                        border: '1px solid var(--glass-border)'
-                                    }}
-                                >
-                                    <div style={{
-                                        width: '40px', // Smaller icon container
-                                        height: '40px',
-                                        borderRadius: '10px',
-                                        background: 'rgba(99,102,241,0.1)',
-                                        color: 'var(--color-primary)',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        marginBottom: '0.75rem' // Tighter margin
-                                    }}>
-                                        <feature.icon size={20} /> {/* Smaller icon */}
-                                    </div>
-                                    <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.25rem', lineHeight: 1.2 }}>{feature.title}</h4>
-                                    <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.4 }}>{feature.desc}</p>
-                                </motion.div>
-                            ))}
-                        </div>
+                    <div className="grid-responsive" style={{ gap: '1.5rem', marginTop: '3rem' }}>
+                        {[
+                            { title: "Keyboard-first WBS", desc: "Sibling / child outlining with Auto layout", icon: BarChart },
+                            { title: "Flow time grid", desc: "Week / day bars with section color wash", icon: Zap },
+                            { title: "Honest dependencies", desc: "Curved links across streams on the grid", icon: CalendarClock },
+                            { title: "Focusing dial", desc: "FOCUS / BREAK, remaining clock, moment notes", icon: Timer }
+                        ].map((feature, i) => (
+                            <motion.div
+                                key={i}
+                                whileHover={{ y: -5 }}
+                                className="glass"
+                                style={{
+                                    padding: '1.25rem',
+                                    borderRadius: '1rem',
+                                    textAlign: 'left',
+                                    border: '1px solid var(--glass-border)'
+                                }}
+                            >
+                                <div style={{
+                                    width: '40px',
+                                    height: '40px',
+                                    borderRadius: '10px',
+                                    background: 'rgba(99,102,241,0.1)',
+                                    color: 'var(--color-primary)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    marginBottom: '0.75rem'
+                                }}>
+                                    <feature.icon size={20} />
+                                </div>
+                                <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.25rem', lineHeight: 1.2 }}>{feature.title}</h4>
+                                <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', lineHeight: 1.4 }}>{feature.desc}</p>
+                            </motion.div>
+                        ))}
                     </div>
                 </div>
-            </motion.section >
+            </motion.section>
 
-            {/* Final CTA */}
-            < section style={{ padding: '8rem 0', position: 'relative', textAlign: 'center', background: 'var(--color-bg)' }}>
+            <section style={{ padding: '8rem 0', position: 'relative', textAlign: 'center', background: 'var(--color-bg)' }}>
                 <div className="container">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
@@ -676,19 +707,19 @@ const Home = () => {
                         transition={{ duration: 0.6 }}
                         style={{ maxWidth: '800px', margin: '0 auto' }}
                     >
-                        <h2 style={{ fontSize: '3.5rem', marginBottom: '2rem', letterSpacing: '-0.02em' }}>Ready to Transform?</h2>
+                        <h2 style={{ fontSize: '3.5rem', marginBottom: '2rem', letterSpacing: '-0.02em' }}>Ready to plan on aim.link?</h2>
                         <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                            <a href="https://appv2.aim.link/signin" className="btn btn-primary" style={{ padding: '1rem 3rem', fontSize: '1.1rem' }}>
-                                Start Free Trial Today
+                            <a href={APP_SIGNIN} className="btn btn-primary" style={{ padding: '1rem 3rem', fontSize: '1.1rem' }}>
+                                Start at workmap.aim.link
                             </a>
-                            <a href="https://appv2.aim.link/signin" className="btn btn-outline" style={{ padding: '1rem 3rem', fontSize: '1.1rem' }}>
-                                Request Demo
+                            <a href="/guide/work-map" className="btn btn-outline" style={{ padding: '1rem 3rem', fontSize: '1.1rem' }}>
+                                Read the Guide
                             </a>
                         </div>
                     </motion.div>
                 </div>
-            </section >
-        </div >
+            </section>
+        </div>
     );
 };
 

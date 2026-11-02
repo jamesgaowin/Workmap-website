@@ -356,27 +356,90 @@ section {
   }
 }
 
-/* Hero Mindmap Image Styling */
-.hero-mindmap-img {
-  position: absolute;
-  top: 20%;
-  right: 10%;
-  width: 45%;
-  transform: rotate(6deg);
+/* Product screenshots — native aspect, light radius; avoid GPU blur from heavy transforms */
+.product-shot {
   display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+}
+
+.product-shot--feature {
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
+}
+
+/* Hero stack — assets are ~3290px wide; can display large on Retina crisply */
+.hero-shot-stack {
+  position: relative;
+  width: 100%;
+  max-width: min(1480px, 100%);
+  margin: 0 auto;
+  min-height: clamp(320px, 58vw, 620px);
+  padding-bottom: 1.5rem;
+}
+
+.hero-shot-stack__back,
+.hero-shot-stack__front {
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-origin: center center;
+}
+
+.hero-shot-stack__back {
+  position: relative;
+  z-index: 1;
+  width: 86%;
+  margin: 0 auto 0 0;
+  max-width: 100%;
+}
+
+.hero-shot-stack__back img,
+.hero-shot-stack__front img {
+  width: 100%;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-shot-stack__front {
+  position: absolute;
+  top: 12%;
+  right: 0;
+  width: 66%;
+  z-index: 2;
+}
+
+.hero-shot-stack__front img {
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.22);
+}
+
+.hero-shot-stack__back.is-active img,
+.hero-shot-stack__front.is-active img {
+  box-shadow: 0 40px 72px rgba(0, 0, 0, 0.34);
 }
 
 @media (max-width: 768px) {
-  .hero-mindmap-img {
-    top: 60%;
-    /* Push down further */
-    left: 50%;
+  .hero-shot-stack {
+    min-height: clamp(240px, 72vw, 420px);
+  }
+
+  .hero-shot-stack__back {
+    width: 92%;
+    margin: 0 auto;
+  }
+
+  .hero-shot-stack__front {
+    top: 28%;
     right: auto;
-    width: 60%;
-    /* Significantly smaller */
-    transform: translate(-50%, -50%) rotate(6deg);
-    opacity: 0.8;
-    /* Slightly fade to reduce visual clutter */
+    left: 50%;
+    width: 78%;
+    margin-left: -36%;
   }
 }
 

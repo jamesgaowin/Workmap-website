@@ -1,23 +1,23 @@
+**WBS map** is the hierarchy-first canvas for breaking goals into phases, streams, and tasks—*before* you place them on a calendar.
 
+![WBS map — Project_Plan_Generated](/images/docs/wbs-map/1.png)
 
-The **Mind Map** view is a powerful graphical tool for creating Work Breakdown Structures (WBS) and managing tasks hierarchically. It is ideal for project scoping and brainstorming.
+### Open WBS map
+* Work Map → open or create a map → toggle **WBS map**
+* Or start from **AI Work Map** on the Work Map home, then refine on the same canvas
 
-## Modes
-*   **Mind Map Mode**: Right-facing logic diagram. Root -> Lists -> Level 1 Tasks -> Level 2 Tasks.
-*   **Document Mode**: 	Indented outline format (Professional/Business only).
-*   **Focus Mode**: Select any node to make it the temporary root, removing distraction.
+### Outline the work
+1. Build **Phases → Streams → Tasks** with clear parent / child structure.
+2. Use **Auto layout** when the tree gets dense; switch **Text mode** when you prefer an outline feel.
+3. Put ownership and timing on nodes (`@assignee`, start–due tags) while you still decompose.
 
-## Features
-*   **Node Info**: Displays name, status, milestone mark, owner, and deadline.
-*   **Colors**: auto-coded based on task status.
+### AI revise
+* Ask AI to expand or revise the map from a prompt; keep working on the same canvas.
+* Use **History** when you need a prior version of the outline.
 
-## Operations
-aim.link supports **Full Keyboard Operation** for efficiency.
-*   **Shortcuts**: Use keyboard shortcuts to add siblings (`Enter`), children (`Tab`), or navigate.
-*   **Batch Actions**: Select multiple nodes to delete, move, or copy.
-*   **Mouse Actions**: Right-click for context menu (Refresh, Create, Delete, Focus).
+### Publish
+When the breakdown is ready, **publish into a Project** so structure and assignees carry into day-to-day delivery.
 
-## Permissions
-*   **Viewers**: Can see the map and data.
-*   **Managers**: Can manipulate project structure (Lists, Task hierarchy).
-*   **Task Edits**: Follow standard project permission settings.
+### Tips
+* Prefer one continuous canvas—avoid stitching screenshots of the tree.
+* Keyboard-friendly outlining (sibling / child) keeps scoping fast for large plans.
