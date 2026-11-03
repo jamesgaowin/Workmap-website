@@ -229,10 +229,12 @@ function DurationSlider({ focusMinutes, breakMinutes, disabled, onChange, hideLa
       {hideLabels ? null : (
         <div className="wm-focus-range__labels">
           <span>
-            Focus <strong className="wm-focus-range__mins wm-focus-range__mins--work">{focusMinutes}</strong>m
+            Focus <strong className="wm-focus-range__mins wm-focus-range__mins--work">{focusMinutes}</strong>
+            <span className="wm-focus-range__unit">m</span>
           </span>
           <span>
-            Break <strong className="wm-focus-range__mins wm-focus-range__mins--rest">{breakMinutes}</strong>m
+            Break <strong className="wm-focus-range__mins wm-focus-range__mins--rest">{breakMinutes}</strong>
+            <span className="wm-focus-range__unit">m</span>
           </span>
         </div>
       )}

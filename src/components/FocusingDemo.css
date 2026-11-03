@@ -240,6 +240,11 @@
   color: #7d9a8a;
 }
 
+.wm-focus-range__unit {
+  text-transform: lowercase;
+  letter-spacing: 0;
+}
+
 .wm-focus-range__track {
   position: relative;
   height: 28px;
