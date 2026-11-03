@@ -50,12 +50,22 @@
 
 .wm-focus-mini__expand {
   position: absolute;
-  top: 0;
+  top: 34px;
   right: 0;
   z-index: 6;
-  transform: translate(36%, -36%);
+  transform: translate(36%, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
   background: rgba(255, 250, 246, 0.95) !important;
   box-shadow: 0 2px 8px rgba(90, 74, 60, 0.16);
+}
+
+.wm-focus-host--mini:hover .wm-focus-mini__expand,
+.wm-focus-host--mini:focus-within .wm-focus-mini__expand,
+.wm-focus-host--mini.is-open .wm-focus-mini__expand {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .wm-focus-shell {
@@ -611,6 +621,17 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.wm-focus-mini__title {
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #3f3a34;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
   background: transparent;
 }
 
@@ -673,6 +694,30 @@
 .wm-focus-mini__dial.is-open .wm-focus-mini__tools {
   opacity: 1;
   pointer-events: auto;
+}
+
+.wm-focus-host--mini .wm-focus-range--bare {
+  margin: 0;
+  padding: 0 2px;
+}
+
+.wm-focus-host--mini .wm-focus-range--bare .wm-focus-range__track {
+  height: 22px;
+  margin: 0 10px;
+}
+
+.wm-focus-host--mini .wm-focus-range--bare .wm-focus-range__track::before,
+.wm-focus-host--mini .wm-focus-range--bare .wm-focus-range__work,
+.wm-focus-host--mini .wm-focus-range--bare .wm-focus-range__rest {
+  top: 8px;
+  height: 5px;
+}
+
+.wm-focus-host--mini .wm-focus-range--bare .wm-focus-range__thumb {
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
 }
 
 .wm-focus-host--mini .wm-focus-comment textarea {

@@ -168,7 +168,7 @@ function minutesAt(clientX, rect) {
   return Math.round(clamp(ratio, 0, 1) * 60)
 }
 
-function DurationSlider({ focusMinutes, breakMinutes, disabled, onChange }) {
+function DurationSlider({ focusMinutes, breakMinutes, disabled, onChange, hideLabels = false }) {
   const trackRef = useRef(null)
   const workPct = (focusMinutes / 60) * 100
   const restPct = (breakMinutes / 60) * 100
@@ -201,7 +201,9 @@ function DurationSlider({ focusMinutes, breakMinutes, disabled, onChange }) {
   }
 
   return (
-    <div className={`wm-focus-range${disabled ? ' is-disabled' : ''}`}>
+    <div
+      className={`wm-focus-range${disabled ? ' is-disabled' : ''}${hideLabels ? ' wm-focus-range--bare' : ''}`}
+    >
       <div className="wm-focus-range__track" ref={trackRef}>
         <div className="wm-focus-range__work" style={{ width: `${workPct}%` }} />
         {breakMinutes > 0 ? (
@@ -224,14 +226,16 @@ function DurationSlider({ focusMinutes, breakMinutes, disabled, onChange }) {
           onPointerDown={(e) => drag('rest', e)}
         />
       </div>
-      <div className="wm-focus-range__labels">
-        <span>
-          Focus <strong className="wm-focus-range__mins wm-focus-range__mins--work">{focusMinutes}</strong>m
-        </span>
-        <span>
-          Break <strong className="wm-focus-range__mins wm-focus-range__mins--rest">{breakMinutes}</strong>m
-        </span>
-      </div>
+      {hideLabels ? null : (
+        <div className="wm-focus-range__labels">
+          <span>
+            Focus <strong className="wm-focus-range__mins wm-focus-range__mins--work">{focusMinutes}</strong>m
+          </span>
+          <span>
+            Break <strong className="wm-focus-range__mins wm-focus-range__mins--rest">{breakMinutes}</strong>m
+          </span>
+        </div>
+      )}
     </div>
   )
 }
@@ -318,7 +322,7 @@ export default function FocusingDemo({
     return () => window.clearInterval(id)
   }, [status, phase, focusMinutes, breakMinutes])
 
-  // Full mode portals into the Focusing module slot when present; otherwise stay mini.
+  // Full mode portals into the Focusing module slot when present; wait for tab switch.
   useEffect(() => {
     if (compact || typeof document === 'undefined') {
       setEmbedEl(null)
@@ -337,8 +341,9 @@ export default function FocusingDemo({
     if (find()) return undefined
     const id = window.setInterval(() => {
       tries += 1
-      if (find() || tries > 40) {
+      if (find() || tries > 80) {
         window.clearInterval(id)
+        // Only fall back to mini if the slot never appeared (e.g. left the site section).
         if (!document.getElementById(embedSlotId)) {
           onCompactChange?.(true)
         }
@@ -379,7 +384,12 @@ export default function FocusingDemo({
   }
 
   const miniNode = (
-    <div className="wm-focus-host wm-focus-host--mini" role="region" aria-label="Focusing mini demo">
+    <div
+      className={`wm-focus-host wm-focus-host--mini${miniOpen ? ' is-open' : ''}`}
+      role="region"
+      aria-label="Focusing mini demo"
+      onPointerDown={() => setMiniOpen(true)}
+    >
       {showModeToggle ? (
         <button
           type="button"
@@ -393,6 +403,7 @@ export default function FocusingDemo({
       ) : null}
       <div className="wm-focus-panel">
         <div className="wm-focus-mini">
+          <p className="wm-focus-mini__title">Enter Flow</p>
           <div
             className={`wm-focus-mini__dial${miniOpen ? ' is-open' : ''}`}
             onPointerDown={(e) => {
@@ -402,7 +413,7 @@ export default function FocusingDemo({
           >
             <FocusDial uid={`${uid}m`} {...dialProps} />
             <div className="wm-focus-mini__elapsed">
-              <span>{phase === 'break' ? 'On Break' : 'Focused'}</span>
+              <span>{phase === 'break' ? 'On Break' : 'FOCUSING'}</span>
               <strong>{formatClock(elapsedInPhase)}</strong>
             </div>
             <div className="wm-focus-mini__tools">
@@ -429,6 +440,13 @@ export default function FocusingDemo({
               </button>
             </div>
           </div>
+          <DurationSlider
+            focusMinutes={focusMinutes}
+            breakMinutes={breakMinutes}
+            disabled={status === 'running'}
+            onChange={handleDurationChange}
+            hideLabels
+          />
           <form
             className="wm-focus-comment wm-focus-comment--mini"
             onSubmit={(e) => {
@@ -530,7 +548,7 @@ export default function FocusingDemo({
 
               <div className="wm-focus-readouts">
                 <div>
-                  <span>{phase === 'break' ? 'On Break' : 'Focused'}</span>
+                  <span>{phase === 'break' ? 'On Break' : 'FOCUSING'}</span>
                   <strong>{formatClock(elapsedInPhase)}</strong>
                 </div>
                 <div>

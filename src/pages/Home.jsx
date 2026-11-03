@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, Zap, BarChart, Users, Network, CalendarClock, Timer, Sparkles } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
@@ -12,19 +12,28 @@ const Home = () => {
     const { theme } = useTheme();
     const { compact: focusCompact, setCompact: setFocusCompact, expandRequestId } = useFocusingFloat();
     const FOCUSING_TAB = 2;
+    const prevTabRef = useRef(activeTab);
+
+    // Switch to Focusing before paint so the embed slot exists for full mode.
+    useLayoutEffect(() => {
+        if (expandRequestId <= 0) return;
+        setActiveTab(FOCUSING_TAB);
+    }, [expandRequestId]);
 
     useEffect(() => {
         if (expandRequestId <= 0) return;
-        setActiveTab(FOCUSING_TAB);
         const section = document.getElementById('features');
         section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, [expandRequestId]);
 
+    // Only collapse when leaving the Focusing tab — not while expand is switching tabs.
     useEffect(() => {
-        if (activeTab !== FOCUSING_TAB && !focusCompact) {
+        const prev = prevTabRef.current;
+        prevTabRef.current = activeTab;
+        if (prev === FOCUSING_TAB && activeTab !== FOCUSING_TAB) {
             setFocusCompact(true);
         }
-    }, [activeTab, focusCompact, setFocusCompact]);
+    }, [activeTab, setFocusCompact]);
 
     const industries = [
         { name: "R&D Teams", icon: "https://31701441.s21i.faiusr.com/81/ABUIABBRGAAgz9ecvQYo7t-WuAI.svg" },
