@@ -402,15 +402,6 @@ const Home = () => {
                             ))}
                         </motion.div>
                     </div>
-
-                    <div style={{ marginTop: '5rem', textAlign: 'center', maxWidth: '720px', marginLeft: 'auto', marginRight: 'auto' }}>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--color-text-muted)', marginBottom: '1rem', letterSpacing: '0.04em' }}>
-                            Platform partner
-                        </h3>
-                        <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.6 }}>
-                            Vertical apps such as <strong style={{ color: 'var(--color-text)' }}>Vouchap</strong> run on the aim.link platform—see the footer for details.
-                        </p>
-                    </div>
                 </div>
             </motion.section>
 
@@ -728,6 +719,25 @@ const Home = () => {
                     </motion.div>
                 </div>
             </section>
+
+            <motion.section
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.6 }}
+                style={{ padding: '4rem 0 2rem', background: 'var(--color-bg)' }}
+            >
+                <div className="container">
+                    <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto' }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--color-text-muted)', marginBottom: '1rem', letterSpacing: '0.04em' }}>
+                            Platform partner
+                        </h3>
+                        <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.6, margin: 0 }}>
+                            Vertical apps such as <strong style={{ color: 'var(--color-text)' }}>Vouchap</strong> run on the aim.link platform.
+                        </p>
+                    </div>
+                </div>
+            </motion.section>
         </div>
     );
 };
