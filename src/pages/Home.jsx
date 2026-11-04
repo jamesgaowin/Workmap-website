@@ -147,26 +147,32 @@ const Home = () => {
                             It is your <span className="text-gradient">Mindmap</span>,<br />
                             also team's <span className="text-gradient">Workmap.</span>
                         </motion.h1>
-                        <motion.p
+                        <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1, transition: { delay: 0.3 } }}
                             style={{
                                 fontSize: 'clamp(0.9rem, 2vw, 1.25rem)',
                                 color: 'var(--color-text-muted)',
-                                marginBottom: '2.5rem',
                                 lineHeight: 1.7,
                                 maxWidth: '720px',
                                 margin: '0 auto 2.5rem'
                             }}
                         >
-                            <strong style={{ color: 'var(--color-text)' }}>aim.link</strong> helps teams
-                            <br />
-                            decompose on <strong style={{ color: 'var(--color-text)', fontWeight: 700 }}>WBS map</strong>,
-                            {' '}arrange on <strong style={{ color: 'var(--color-text)', fontWeight: 700 }}>Flow map</strong>,
-                            {' '}and focus with <strong style={{ color: 'var(--color-text)', fontWeight: 700 }}>Focusing</strong>—
-                            <br />
-                            three capabilities for project plan.
-                        </motion.p>
+                            <p style={{ margin: '0 0 0.35rem' }}>
+                                <strong style={{ color: 'var(--color-text)', fontWeight: 800 }}>aim.link</strong> empowers teams with <strong className="text-gradient" style={{ fontWeight: 800 }}>AI</strong> to:
+                            </p>
+                            <ul style={{
+                                listStyle: 'disc',
+                                textAlign: 'left',
+                                width: 'fit-content',
+                                margin: '0 auto',
+                                paddingLeft: '1.25rem'
+                            }}>
+                                <li>Map out tasks on <strong style={{ color: 'var(--color-text)', fontWeight: 700 }}>WBS map</strong></li>
+                                <li>Schedule workflows on <strong style={{ color: 'var(--color-text)', fontWeight: 700 }}>Flow map</strong></li>
+                                <li>Stay in the flow with <strong style={{ color: 'var(--color-text)', fontWeight: 700 }}>Focusing</strong></li>
+                            </ul>
+                        </motion.div>
 
                         <motion.div
                             initial={{ opacity: 0, y: 10 }}
