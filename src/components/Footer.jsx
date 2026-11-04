@@ -39,16 +39,16 @@ const Footer = () => {
                 >
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.25rem', justifyContent: 'space-between' }}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', minWidth: 0 }}>
-                            <img src="/assets/partner-vouchap.png?v=20260722b" alt="Vouchap" style={{ height: '3.5rem', width: 'auto', flexShrink: 0, objectFit: 'contain' }} />
+                            <img src="/assets/partner-vouchap.png?v=20261104" alt="Receiptap" style={{ height: '3.5rem', width: '3.5rem', flexShrink: 0, objectFit: 'contain' }} />
                             <div style={{ minWidth: 0 }}>
                                 <div style={{ fontSize: '0.7rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--color-primary)', marginBottom: '0.35rem' }}>
                                     Vertical app on aim.link
                                 </div>
                                 <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--color-text)', lineHeight: 1.3 }}>
-                                    Vouchap — receipts &amp; tax workflow
+                                    Receiptap — receipt bookkeeping
                                 </div>
                                 <p style={{ margin: '0.4rem 0 0', fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: 1.55, maxWidth: '36rem' }}>
-                                    A vertical application built on the aim.link platform for firms and clients.
+                                    A bookkeeping app on the aim.link platform for recording expenses and income.
                                 </p>
                             </div>
                         </div>
@@ -63,7 +63,7 @@ const Footer = () => {
                                 whiteSpace: 'nowrap'
                             }}
                         >
-                            Visit Vouchap
+                            Visit Receiptap
                             <ExternalLink size={18} aria-hidden />
                         </span>
                     </div>
