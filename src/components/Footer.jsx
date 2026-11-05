@@ -39,7 +39,7 @@ const Footer = () => {
                 >
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.25rem', justifyContent: 'space-between' }}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', minWidth: 0 }}>
-                            <img src="/assets/partner-vouchap.png?v=20261104" alt="Receiptap" style={{ height: '3.5rem', width: '3.5rem', flexShrink: 0, objectFit: 'contain' }} />
+                            <img src="/assets/partner-vouchap.png?v=20261104" alt="Receiptap" style={{ height: '3.5rem', width: '3.5rem', flexShrink: 0, objectFit: 'cover', borderRadius: '22%' }} />
                             <div style={{ minWidth: 0 }}>
                                 <div style={{ fontSize: '0.7rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--color-primary)', marginBottom: '0.35rem' }}>
                                     Vertical app on aim.link
