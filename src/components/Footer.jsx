@@ -45,10 +45,10 @@ const Footer = () => {
                                     Vertical app on aim.link
                                 </div>
                                 <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--color-text)', lineHeight: 1.3 }}>
-                                    Portalflow — firm workspace. Receiptap is its bookkeeping app.
+                                    Portalflow — firm workspace. Vouchap is its bookkeeping app.
                                 </div>
                                 <p style={{ margin: '0.4rem 0 0', fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: 1.55, maxWidth: '36rem' }}>
-                                    The firm and client workspace on aim.link. Receiptap is the standalone bookkeeping app.
+                                    The firm and client workspace on aim.link. Vouchap is the standalone bookkeeping app.
                                 </p>
                             </div>
                         </div>
