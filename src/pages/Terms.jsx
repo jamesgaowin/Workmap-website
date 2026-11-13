@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-const EFFECTIVE_DATE = 'November 13, 2026';
+const EFFECTIVE_DATE = 'November 11, 2026';
 const CANONICAL_URL = 'https://www.aim.link/terms';
 
 const Terms = () => {
@@ -204,7 +204,7 @@ const Terms = () => {
                     </div>
 
                     <div style={{ marginTop: '1.25rem', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
-                        <p style={paraStyle}>Questions? Contact <a href="mailto:support@aim.link" style={{ color: 'var(--color-primary)' }}>support@aim.link</a></p>
+                        <p style={paraStyle}>Questions? Contact <a href="mailto:legal@aim.link" style={{ color: 'var(--color-primary)' }}>legal@aim.link</a></p>
                     </div>
                 </motion.div>
             </div>

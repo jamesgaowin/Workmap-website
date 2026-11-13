@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-const EFFECTIVE_DATE = 'November 13, 2026';
+const EFFECTIVE_DATE = 'November 11, 2026';
 const CANONICAL_URL = 'https://www.aim.link/privacy';
 
 const Privacy = () => {
@@ -184,7 +184,7 @@ const Privacy = () => {
                                 <li><strong>Withdraw consent</strong> where processing is based on consent (without affecting prior lawful processing).</li>
                             </ul>
                             <p style={paraStyle}>
-                                To exercise these rights, contact <a href="mailto:privacy@aim.link" style={{ color: 'var(--color-primary)' }}>privacy@aim.link</a>.
+                                To exercise these rights, contact <a href="mailto:legal@aim.link" style={{ color: 'var(--color-primary)' }}>legal@aim.link</a>.
                                 We will respond to verified requests within 30 days where required by applicable law.
                             </p>
                         </section>
@@ -219,7 +219,7 @@ const Privacy = () => {
                                 <p style={{ margin: '0 0 0.5rem 0' }}><strong>Adaven Consulting Inc.</strong></p>
                                 <p style={{ margin: '0 0 0.5rem 0' }}>Attn: Privacy Officer</p>
                                 <p style={{ margin: '0 0 0.5rem 0' }}>Winnipeg, Manitoba, Canada</p>
-                                <p style={{ margin: '0' }}><a href="mailto:privacy@aim.link" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: 600 }}>privacy@aim.link</a></p>
+                                <p style={{ margin: '0' }}><a href="mailto:legal@aim.link" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: 600 }}>legal@aim.link</a></p>
                             </div>
                         </section>
 
