@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
+const EFFECTIVE_DATE = 'November 13, 2026';
+const CANONICAL_URL = 'https://www.aim.link/terms';
+
 const Terms = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -30,6 +33,15 @@ const Terms = () => {
         marginTop: '0.75rem'
     };
 
+    const listStyle = {
+        paddingLeft: '1.5rem',
+        marginTop: '1rem',
+        listStyleType: 'disc',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.5rem'
+    };
+
     return (
         <div style={{ paddingTop: '8rem', paddingBottom: '5rem', minHeight: '100vh', background: 'var(--color-bg)' }}>
             <div className="container" style={{ maxWidth: '900px' }}>
@@ -41,115 +53,154 @@ const Terms = () => {
                     <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', fontWeight: 800, marginBottom: '1rem', textAlign: 'center' }}>
                         Terms of <span className="text-gradient">Service</span>
                     </h1>
-                    <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', marginBottom: '3rem', fontSize: '1.1rem' }}>
-                        Effective Date: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', marginBottom: '0.5rem', fontSize: '1.1rem' }}>
+                        Effective Date: {EFFECTIVE_DATE}
+                    </p>
+                    <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', marginBottom: '3rem', fontSize: '0.9rem' }}>
+                        Canonical URL: <a href={CANONICAL_URL} style={{ color: 'var(--color-primary)' }}>{CANONICAL_URL}</a>
                     </p>
 
                     <div className="glass" style={{ padding: 'clamp(2rem, 5vw, 4rem)', borderRadius: '2rem', border: '1px solid var(--glass-border)' }}>
 
                         <div style={{ background: 'rgba(99,102,241,0.05)', padding: '1.5rem', borderRadius: '1rem', marginBottom: '3rem', borderLeft: '4px solid var(--color-primary)' }}>
                             <p style={{ fontSize: '0.95rem', color: 'var(--color-text)', margin: 0, fontStyle: 'italic' }}>
-                                <strong>Summary:</strong> These Terms cover your use of the aim.link Project Management Platform. Key points include data ownership rights (you own your mind maps), limitations on AI accuracy, and fair termination policies.
+                                <strong>Summary:</strong> These Terms govern the Adaven product family —
+                                <strong> aim.link Workmap</strong>, <strong>Portalflow</strong>, <strong>Vouchap</strong>, and <strong>Wholestore</strong>.
+                                You own your content; AI/OCR outputs must be verified; paid plans are billed as disclosed; Manitoba law applies.
                             </p>
                         </div>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>1. Definitions & Acceptance</h2>
+                            <h2 style={headingStyle}>1. Acceptance</h2>
                             <p>
-                                By accessing or using the services provided by Adaven Consulting Inc. ("aim.link," "we," "us," or "our"), including our web application, API, and collaboration tools (collectively, the "Service"), you agree to be bound by these Terms of Service ("Terms").
+                                By accessing or using any Service provided by <strong>Adaven Consulting Inc.</strong> (“Adaven,” “we,” “us”), including websites, web apps, mobile apps, and APIs
+                                for <strong>aim.link Workmap</strong>, <strong>Portalflow</strong>, <strong>Vouchap</strong>, and <strong>Wholestore</strong> (collectively, the “Services”),
+                                you agree to these Terms of Service (“Terms”) and our <a href="/privacy" style={{ color: 'var(--color-primary)' }}>Privacy Policy</a>.
+                                If you use a Service on behalf of an organization, you represent that you have authority to bind that organization.
                             </p>
                         </section>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>2. Account Terms</h2>
-                            <h3 style={subHeadingStyle}>2.1 Eligibility</h3>
-                            <p>You must be at least 18 years old and capable of forming a binding contract to use the Service. Accounts registered by “bots” or other automated methods are not permitted.</p>
-
-                            <h3 style={subHeadingStyle}>2.2 Account Security</h3>
-                            <p>You are responsible for maintaining the security of your account credentials. Adaven cannot and will not be liable for any loss or damage from your failure to comply with this security obligation.</p>
-                        </section>
-
-                        <section style={sectionStyle}>
-                            <h2 style={headingStyle}>3. Data Ownership & Rights</h2>
-                            <h3 style={subHeadingStyle}>3.1 User Data Ownership</h3>
-                            <p>
-                                You retain full ownership of all projects, tasks, mind maps, files, and content you upload to or create within the Service ("User Data"). We claim no intellectual property rights over the material you provide to the Service.
-                            </p>
-
-                            <h3 style={subHeadingStyle}>3.2 Limited License</h3>
-                            <p>
-                                By using the Service, you grant Adaven a worldwide, non-exclusive, royalty-free license to host, copy, transmit, and display your User Data solely as necessary to provide, maintain, and improve the Service (e.g., to render your mind maps or share them with your team).
+                            <h2 style={headingStyle}>2. The Services</h2>
+                            <ul style={listStyle}>
+                                <li><strong>aim.link Workmap:</strong> Task-first project management — projects, tasks, work maps, timelines, comments, files, roles, and collaboration.</li>
+                                <li><strong>Portalflow:</strong> Firm workspace for client services, Secure Portal invites, document requests, and shared tax-filing / service workflows.</li>
+                                <li><strong>Vouchap:</strong> Bookkeeping tools for capturing receipts and income, OCR/AI extraction, categories, and expense tracking.</li>
+                                <li><strong>Wholestore:</strong> Wholesale vendor–dealer tools for catalogs, orders, and marketing assets.</li>
+                            </ul>
+                            <p style={{ marginTop: '0.75rem' }}>
+                                Features may differ by product, plan, and platform (web vs mobile). We may change or discontinue features with reasonable notice where practicable.
+                                The Services are tools to assist your work; they are <strong>not</strong> a substitute for professional legal, accounting, tax, or financial advice.
                             </p>
                         </section>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>4. AI Features & Disclaimer</h2>
-                            <h3 style={subHeadingStyle}>4.1 AI-Generated Content</h3>
+                            <h2 style={headingStyle}>3. Accounts</h2>
+                            <h3 style={subHeadingStyle}>3.1 Eligibility</h3>
+                            <p>You must be at least 18 years old (or the age of majority in your jurisdiction) and able to form a binding contract. Automated “bot” registration is not permitted.</p>
+                            <h3 style={subHeadingStyle}>3.2 Security</h3>
+                            <p>You are responsible for safeguarding credentials and for activity under your account. Notify us promptly of unauthorized use. Adaven is not liable for losses caused by your failure to secure your account.</p>
+                            <h3 style={subHeadingStyle}>3.3 Spaces & invitations</h3>
                             <p>
-                                The Service includes AI-powered features that generate suggestions, project plans, and insights. You acknowledge that AI technology is probabilistic and may produce inaccurate, incomplete, or "hallucinated" results.
-                            </p>
-
-                            <h3 style={subHeadingStyle}>4.2 User Responsibility</h3>
-                            <p>
-                                <strong>You are the final decision-maker.</strong> You agree to evaluate and independently verify all AI-generated outputs before relying on them for critical project decisions, resource allocation, or financial planning. Adaven is not liable for business errors resulting from reliance on unverified AI suggestions.
+                                Many products use workspaces or spaces with roles and invites. You are responsible for inviting only authorized people and for content shared within those spaces.
+                                Organization administrators are responsible for managing membership and access policies for their space.
                             </p>
                         </section>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>5. Acceptable Use</h2>
-                            <p>You agree not to misuse the Service. Specifically, you are prohibited from:</p>
-                            <ul style={{ paddingLeft: '1.5rem', marginTop: '1rem', listStyleType: 'disc', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                <li>Using the Service for any illegal purpose or in violation of any applicable laws.</li>
-                                <li>Attempting to disrupt or compromise the integrity or security of the Service.</li>
-                                <li><strong>Competitive Training:</strong> Using the Service, including its UI, content, or output, to scrape data or train machine learning models that compete with Adaven's products.</li>
+                            <h2 style={headingStyle}>4. Customer Content & License</h2>
+                            <h3 style={subHeadingStyle}>4.1 Ownership</h3>
+                            <p>
+                                You retain ownership of content you upload or create (“Customer Content”), including projects, tasks, maps, receipts, documents, catalogs, and messages.
+                                Adaven claims no ownership of Customer Content.
+                            </p>
+                            <h3 style={subHeadingStyle}>4.2 License to Adaven</h3>
+                            <p>
+                                You grant Adaven a worldwide, non-exclusive, royalty-free license to host, copy, process, transmit, and display Customer Content solely as needed to provide, maintain, secure, and improve the Services
+                                (including sharing with users you authorize).
+                            </p>
+                            <h3 style={subHeadingStyle}>4.3 Our IP</h3>
+                            <p>
+                                Adaven and its licensors retain all rights in the Services software, branding, UI, documentation, and aggregated or anonymized usage data that does not identify you or your confidential content.
+                            </p>
+                        </section>
+
+                        <section style={sectionStyle}>
+                            <h2 style={headingStyle}>5. AI, OCR & Verification</h2>
+                            <p>
+                                Certain features use AI or OCR (e.g. receipt extraction, document parsing, smart insights). Outputs may be inaccurate, incomplete, or “hallucinated.”
+                            </p>
+                            <p style={{ marginTop: '0.75rem' }}>
+                                <strong>You are the final decision-maker.</strong> You must review and verify AI/OCR outputs before relying on them for tax, accounting, financial reporting, project decisions, commercial orders, or other critical use.
+                                Adaven is not liable for losses arising from unverified AI/OCR results.
+                            </p>
+                        </section>
+
+                        <section style={sectionStyle}>
+                            <h2 style={headingStyle}>6. Acceptable Use</h2>
+                            <p>You agree not to:</p>
+                            <ul style={listStyle}>
+                                <li>Use the Services for illegal purposes or in violation of applicable law.</li>
+                                <li>Upload malware, infringing content, or content that violates others’ privacy or publicity rights.</li>
+                                <li>Attempt to disrupt, probe, or compromise security or integrity of the Services.</li>
+                                <li>Reverse engineer or extract source code except where prohibited restrictions are not allowed by law.</li>
+                                <li>Scrape the Services or use outputs to train competing machine-learning models.</li>
+                                <li>Share credentials improperly or circumvent access controls, invitations, or billing limits.</li>
                             </ul>
                         </section>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>6. Subscription & Fees</h2>
+                            <h2 style={headingStyle}>7. Subscriptions & Fees</h2>
                             <p>
-                                Some parts of the Service are billed on a subscription basis. You will be billed in advance on a recurring and periodic basis (such as monthly or annually). Fees are exclusive of all taxes, levies, or duties imposed by taxing authorities, and you shall be responsible for payment of all such taxes (GST/PST/HST where applicable).
+                                Some features are free; others require a paid subscription. Fees, billing intervals, and plan limits are disclosed at purchase.
+                                Fees are exclusive of applicable taxes (including GST/HST/PST where required); you are responsible for taxes unless we state otherwise.
+                                Except where required by law or stated at purchase, fees are non-refundable.
                             </p>
                         </section>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>7. Termination & Data Export</h2>
-                            <h3 style={subHeadingStyle}>7.1 Termination for Cause</h3>
+                            <h2 style={headingStyle}>8. Termination & Export</h2>
+                            <h3 style={subHeadingStyle}>8.1 Termination for cause</h3>
+                            <p>We may suspend or terminate access immediately for material breach (e.g. fraud, abuse, security violations).</p>
+                            <h3 style={subHeadingStyle}>8.2 Termination for convenience</h3>
+                            <p>If we discontinue a Service or terminate for reasons other than your breach, we will use reasonable efforts to give at least <strong>30 days’ prior notice</strong> where practicable.</p>
+                            <h3 style={subHeadingStyle}>8.3 Data export</h3>
                             <p>
-                                Adaven may terminate your account immediately if you materially breach these Terms (e.g., fraudulent activity, security violations).
-                            </p>
-
-                            <h3 style={subHeadingStyle}>7.2 Termination for Convenience</h3>
-                            <p>
-                                We value your business stability. Adaven may terminate the Service for any other reason only by providing you with at least <strong>30 days' written notice</strong>.
-                            </p>
-
-                            <h3 style={subHeadingStyle}>7.3 Data Export Guarantee</h3>
-                            <p>
-                                Upon account cancellation or termination (unless for a security breach), we will provide you with a reasonable window (minimum 30 days) to export your Project Data in standard formats (e.g., JSON, CSV, PDF).
+                                Upon cancellation or termination (other than for security breach), we will provide a reasonable window (minimum <strong>30 days</strong> where technically feasible)
+                                for you to export Customer Content in available formats (e.g. JSON, CSV, PDF, or original files).
                             </p>
                         </section>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>8. Limitation of Liability</h2>
+                            <h2 style={headingStyle}>9. Disclaimer & Liability</h2>
                             <p>
-                                <strong>Service "As Is":</strong> The Service is provided on an "AS IS" and "AS AVAILABLE" basis. We do not warrant that the Service will meet your specific requirements or be uninterrupted.
+                                <strong>AS IS:</strong> The Services are provided “AS IS” and “AS AVAILABLE.” We do not warrant uninterrupted or error-free operation or that the Services will meet your specific requirements.
                             </p>
                             <p style={{ marginTop: '0.75rem' }}>
-                                <strong>Liability Cap:</strong> To the maximum extent permitted by law, Adaven's total liability to you for any damages arising from or related to these Terms will be limited to the greater of (a) $100 CAD or (b) the total fees paid by you to Adaven in the <strong>6 months</strong> immediately preceding the event giving rise to the claim. We are not liable for any lost profits, loss of business, or loss of data.
+                                To the maximum extent permitted by law, Adaven is not liable for indirect, incidental, special, consequential, or punitive damages (including lost profits, data, or goodwill).
+                                Adaven’s total aggregate liability arising from or related to these Terms or the Services is limited to the greater of <strong>$100 CAD</strong> or the <strong>total fees you paid to Adaven for the applicable Service in the 6 months</strong> before the claim arose.
+                            </p>
+                        </section>
+
+                        <section style={sectionStyle}>
+                            <h2 style={headingStyle}>10. Changes to Terms</h2>
+                            <p>
+                                We may update these Terms by posting a revised version at this URL and updating the Effective Date.
+                                Continued use after the Effective Date constitutes acceptance. If you do not agree, stop using the Services.
                             </p>
                         </section>
 
                         <section style={{ ...sectionStyle, marginBottom: 0 }}>
-                            <h2 style={headingStyle}>9. Governing Law</h2>
+                            <h2 style={headingStyle}>11. Governing Law</h2>
                             <p>
-                                These Terms shall be governed by the laws of the <strong>Province of Manitoba</strong> and the laws of Canada applicable therein. Any disputes arising under this Agreement shall be resolved exclusively in the courts located in Winnipeg, Manitoba.
+                                These Terms are governed by the laws of the <strong>Province of Manitoba</strong> and the federal laws of Canada applicable therein.
+                                Disputes shall be resolved exclusively in the courts located in Winnipeg, Manitoba, unless mandatory consumer protections require otherwise.
                             </p>
                         </section>
                     </div>
 
                     <div style={{ marginTop: '3rem', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
-                        <p>Questions about the Terms of Service? Contact us at <a href="mailto:support@aim.link" style={{ color: 'var(--color-primary)' }}>support@aim.link</a></p>
+                        <p>Questions? Contact <a href="mailto:support@aim.link" style={{ color: 'var(--color-primary)' }}>support@aim.link</a></p>
                     </div>
                 </motion.div>
             </div>

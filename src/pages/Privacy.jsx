@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
+const EFFECTIVE_DATE = 'November 13, 2026';
+const CANONICAL_URL = 'https://www.aim.link/privacy';
+
 const Privacy = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -51,132 +54,168 @@ const Privacy = () => {
                     <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', fontWeight: 800, marginBottom: '1rem', textAlign: 'center' }}>
                         Privacy <span className="text-gradient">Policy</span>
                     </h1>
-                    <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', marginBottom: '3rem', fontSize: '1.1rem' }}>
-                        Effective Date: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', marginBottom: '0.5rem', fontSize: '1.1rem' }}>
+                        Effective Date: {EFFECTIVE_DATE}
+                    </p>
+                    <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', marginBottom: '3rem', fontSize: '0.9rem' }}>
+                        Canonical URL: <a href={CANONICAL_URL} style={{ color: 'var(--color-primary)' }}>{CANONICAL_URL}</a>
                     </p>
 
                     <div className="glass" style={{ padding: 'clamp(2rem, 5vw, 4rem)', borderRadius: '2rem', border: '1px solid var(--glass-border)' }}>
 
                         <div style={{ background: 'rgba(6,182,212,0.05)', padding: '1.5rem', borderRadius: '1rem', marginBottom: '3rem', borderLeft: '4px solid var(--color-secondary)' }}>
                             <p style={{ fontSize: '0.95rem', color: 'var(--color-text)', margin: 0, fontStyle: 'italic' }}>
-                                <strong>Our Commitment:</strong> At aim.link, we treat your project strategies and mind maps as confidential. We do not sell your data. This policy outlines how we protect your information while providing our AI-powered services.
+                                <strong>Our Commitment:</strong> This Privacy Policy applies to the Adaven product family —
+                                <strong> aim.link Workmap</strong>, <strong>Portalflow</strong>, <strong>Vouchap</strong>, and <strong>Wholestore</strong>.
+                                We do not sell your personal data, project content, receipts, or client records. We process your information only to operate and improve these Services.
                             </p>
                         </div>
 
                         <section style={sectionStyle}>
                             <h2 style={headingStyle}>1. Introduction</h2>
                             <p>
-                                Adaven Consulting Inc. ("aim.link", "we", "us") respects your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website <strong>aim.link</strong> or use our project management application (the "Service").
+                                Adaven Consulting Inc. (“Adaven,” “aim.link,” “we,” “us,” or “our”), based in Winnipeg, Manitoba, Canada,
+                                provides software products (collectively, the “Services”), including:
                             </p>
+                            <ul style={listStyle}>
+                                <li><strong>aim.link Workmap</strong> — task-first project collaboration, work maps, timelines, and team workflows.</li>
+                                <li><strong>Portalflow</strong> — firm workspace for client services, secure portals, document requests, and shared tax-filing workflows.</li>
+                                <li><strong>Vouchap</strong> — bookkeeping app for receipts, income, expenses, and OCR/AI extraction.</li>
+                                <li><strong>Wholestore</strong> — wholesale commerce workspace for vendors and dealers (catalog, orders, marketing assets).</li>
+                            </ul>
                             <p style={{ marginTop: '0.75rem' }}>
-                                By using our Service, you consent to the data practices described in this policy. If you do not agree with the terms of this privacy policy, please do not access the application.
+                                This policy covers our websites (including <strong>aim.link</strong> and related marketing sites), web apps, mobile apps, APIs, and related features.
+                                By using any Service, you consent to the practices described here. If you do not agree, do not use the Services.
                             </p>
                         </section>
 
                         <section style={sectionStyle}>
                             <h2 style={headingStyle}>2. Information We Collect</h2>
 
-                            <h3 style={subHeadingStyle}>2.1 Personal Information</h3>
-                            <p>When you register for an account, we may collect:</p>
+                            <h3 style={subHeadingStyle}>2.1 Account & identity</h3>
                             <ul style={listStyle}>
-                                <li><strong>Identity Data:</strong> Name, email address, and password (hashed).</li>
-                                <li><strong>Billing Data:</strong> Credit card information and billing address (handled securely by our payment processor, Stripe; we do not store full card numbers).</li>
+                                <li>Name, email address, password (hashed), and optional profile details (e.g. avatar, display name).</li>
+                                <li>Sign-in via Google or other OAuth providers when you choose them (we receive identifiers and basic profile data those providers share).</li>
+                                <li>Workspace / space membership, roles, invitations, and organization or firm branding you configure.</li>
                             </ul>
 
-                            <h3 style={subHeadingStyle}>2.2 Customer Content</h3>
-                            <p>
-                                We collect the content you create or upload to the Service ("Project Data"), including:
-                            </p>
+                            <h3 style={subHeadingStyle}>2.2 Customer content (by product)</h3>
                             <ul style={listStyle}>
-                                <li>Mind maps, charts, task descriptions, and comments.</li>
-                                <li>File attachments and documents.</li>
-                                <li>Team structures and member roles.</li>
+                                <li><strong>Workmap:</strong> projects, tasks, maps, lists, comments, activity events, files, custom fields, notifications, and related collaboration data.</li>
+                                <li><strong>Portalflow:</strong> firm and client records, service orders, labels, assignees, follow-ups, document requests, and shared portal content.</li>
+                                <li><strong>Vouchap:</strong> receipt and invoice images, extracted line items, categories, accounts, income/expense entries, and related bookkeeping metadata.</li>
+                                <li><strong>Wholestore:</strong> dealer/vendor profiles, catalogs, orders, and marketing assets you upload or manage.</li>
                             </ul>
                             <p>
-                                <em>Note:</em> You own your Customer Content. We process it only to provide the Service to you.
+                                <em>Note:</em> You (or your organization) own Customer Content. We process it only to provide the Services you use and, where you invite others, to share it with those authorized users.
                             </p>
 
-                            <h3 style={subHeadingStyle}>2.3 Usage & Telemetry Data</h3>
+                            <h3 style={subHeadingStyle}>2.3 Device, usage & telemetry</h3>
                             <p>
-                                We automatically collect information about how you interact with our Service (e.g., features used, session duration, device type, IP address) to analyze performance and improve user experience.
+                                We may collect device type, OS, app version, IP address, approximate location derived from IP, crash/diagnostic logs, feature usage, and session metadata to operate, secure, and improve the Services.
+                            </p>
+
+                            <h3 style={subHeadingStyle}>2.4 Billing</h3>
+                            <p>
+                                If you subscribe to a paid plan, payment card and billing details are handled by our payment processor (e.g. Stripe). We do not store full card numbers.
+                            </p>
+
+                            <h3 style={subHeadingStyle}>2.5 Camera & media (mobile)</h3>
+                            <p>
+                                Where a product requests camera, photo library, or document-scan access (e.g. Vouchap receipt capture), we use those permissions only for the feature you invoke. Images you upload become Customer Content under this policy.
                             </p>
                         </section>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>3. How We Use Your Information</h2>
-                            <p>We use the collected information for specific business purposes:</p>
+                            <h2 style={headingStyle}>3. How We Use Information</h2>
                             <ul style={listStyle}>
-                                <li>To provide, operate, and maintain the Service (including rendering your mind maps and syncing data).</li>
-                                <li>To process your payments and manage your subscription.</li>
-                                <li>To send you administrative information (e.g., security alerts, updates).</li>
+                                <li>Provide, operate, sync, and maintain the Services you use.</li>
+                                <li>Authenticate users, manage spaces/workspaces, invitations, and access controls.</li>
+                                <li>Process payments and send administrative messages (security alerts, service notices).</li>
+                                <li>Improve reliability, performance, and product experience using aggregated or de-identified analytics where practicable.</li>
+                                <li>Comply with law and protect the rights, safety, and security of users and Adaven.</li>
                             </ul>
 
-                            <h3 style={subHeadingStyle}>A Note on Artificial Intelligence</h3>
-                            <p>
-                                aim.link uses AI to provide "Smart Insights" and project suggestions.
-                            </p>
+                            <h3 style={subHeadingStyle}>AI, OCR & document processing</h3>
                             <ul style={listStyle}>
-                                <li><strong>Processing:</strong> Your Project Data is sent to our AI providers (e.g., OpenAI) solely for the purpose of generating the response you requested.</li>
-                                <li><strong>No Training on Private Data:</strong> We do <strong>not</strong> use your specific, proprietary Project Data to train our public foundation models or the models of our third-party providers. Your trade secrets remain yours.</li>
+                                <li><strong>Purpose:</strong> Features such as receipt OCR, document extraction, smart suggestions, and project insights may send relevant Customer Content to AI/OCR providers solely to fulfill your request.</li>
+                                <li><strong>No training on your private content:</strong> We do not use your proprietary Customer Content to train public foundation models, and we arrange with providers that your content is not used to train their general-purpose models where such terms are available.</li>
+                                <li><strong>Human access:</strong> Our personnel do not routinely access your private content except for support you request, security investigations, or legal obligations.</li>
                             </ul>
                         </section>
 
                         <section style={sectionStyle}>
                             <h2 style={headingStyle}>4. Sharing of Information</h2>
-                            <p>We do not sell, trade, or rent your personal identification information to others. We share data only in the following limited circumstances:</p>
+                            <p>We do not sell, rent, or trade personal identification information or Customer Content. We share data only when needed:</p>
                             <ul style={listStyle}>
-                                <li><strong>Service Providers:</strong> With trusted third-party vendors who assist us in operating our Service (e.g., cloud infrastructure and database services via Google Cloud Platform (GCP), payment processing via Stripe). These parties are contractually obligated to keep your information confidential.</li>
-                                <li><strong>Legal Requirements:</strong> If required to do so by law or in response to valid requests by public authorities (e.g., a court or government agency).</li>
-                                <li><strong>Business Transfers:</strong> In connection with a merger, sale of company assets, financing, or acquisition.</li>
+                                <li><strong>Service providers:</strong> Infrastructure and tools such as authentication/database hosting (e.g. Supabase), cloud storage, app/web hosting (e.g. Cloudflare Pages, Vercel), email delivery, analytics, payment processing (e.g. Stripe), and AI/OCR vendors — under contractual confidentiality and purpose limits.</li>
+                                <li><strong>Collaborators you authorize:</strong> Members, clients, vendors, or dealers you invite into a space/workspace can see content shared with them by design of that product.</li>
+                                <li><strong>Legal requirements:</strong> When required by law or valid public-authority requests.</li>
+                                <li><strong>Business transfers:</strong> In connection with a merger, financing, or sale of assets, subject to continued protection consistent with this policy.</li>
                             </ul>
                         </section>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>5. Data Retention & Security</h2>
-                            <h3 style={subHeadingStyle}>5.1 Security Measures</h3>
+                            <h2 style={headingStyle}>5. Retention & Security</h2>
+                            <h3 style={subHeadingStyle}>5.1 Security</h3>
                             <p>
-                                We use administrative, technical, and physical security measures to help protect your personal information. These include encryption of data in transit (TLS/SSL) and at rest, and strict access controls. While we follow industry standards (aiming for SOC2 compliance), no method of transmission over the Internet is 100% secure.
+                                We use administrative, technical, and organizational measures including encryption in transit (TLS), encryption at rest where supported by our providers, and role-based access controls.
+                                No method of transmission or storage is 100% secure.
                             </p>
-
-                            <h3 style={subHeadingStyle}>5.2 Retention Policy</h3>
+                            <h3 style={subHeadingStyle}>5.2 Retention</h3>
                             <p>
-                                We retain your Personal Information and Project Data only for as long as necessary to fulfill the purposes set out in this policy. Upon account termination, you have a right to export your data. After the grace period, we will securely delete or anonymize your data.
+                                We retain Personal Information and Customer Content while your account is active and as needed to provide the Services.
+                                After account closure, we delete or anonymize data within a reasonable period (typically within 60 days for active systems), unless longer retention is required for legal, tax, security, or dispute-resolution reasons.
+                                Where a product offers export, you may export data before or during a post-termination grace window described in our Terms of Service.
                             </p>
                         </section>
 
                         <section style={sectionStyle}>
                             <h2 style={headingStyle}>6. Your Privacy Rights</h2>
-                            <p>Depending on your location (e.g., Canada, EEA, California), you may have the following rights:</p>
+                            <p>Depending on your location (e.g. Canada / PIPEDA, EEA/UK GDPR, California), you may have rights to:</p>
                             <ul style={listStyle}>
-                                <li><strong>Access:</strong> The right to request copies of your personal data.</li>
-                                <li><strong>Correction:</strong> The right to request that we correct any information you believe is inaccurate.</li>
-                                <li><strong>Deletion:</strong> The right to request that we delete your personal data (under certain conditions).</li>
+                                <li><strong>Access</strong> copies of personal data we hold about you.</li>
+                                <li><strong>Correction</strong> of inaccurate information.</li>
+                                <li><strong>Deletion</strong> of personal data (subject to legal exceptions).</li>
+                                <li><strong>Portability</strong> of data in a machine-readable format where feasible.</li>
+                                <li><strong>Withdraw consent</strong> where processing is based on consent (without affecting prior lawful processing).</li>
                             </ul>
-                            <p>To exercise these rights, please contact our Data Protection Officer at the email below.</p>
-                        </section>
-
-                        <section style={sectionStyle}>
-                            <h2 style={headingStyle}>7. International Data Transfers</h2>
                             <p>
-                                Adaven Consulting Inc. is based in Canada. Your information may be transferred to and maintained on computers located outside of your state, province, or country (such as the United States) where the data protection laws may differ from those of your jurisdiction. By using the Service, you consent to this transfer.
+                                To exercise these rights, contact <a href="mailto:privacy@aim.link" style={{ color: 'var(--color-primary)' }}>privacy@aim.link</a>.
+                                We will respond to verified requests within 30 days where required by applicable law.
                             </p>
                         </section>
 
                         <section style={sectionStyle}>
-                            <h2 style={headingStyle}>8. Changes to This Privacy Policy</h2>
+                            <h2 style={headingStyle}>7. International Transfers</h2>
                             <p>
-                                We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Effective Date" at the top. You are advised to review this Privacy Policy periodically for any changes.
+                                Adaven is based in Canada. Your information may be processed in Canada, the United States, and other countries where our providers operate.
+                                Where required, we rely on appropriate transfer mechanisms. By using the Services, you acknowledge these transfers.
+                            </p>
+                        </section>
+
+                        <section style={sectionStyle}>
+                            <h2 style={headingStyle}>8. Children</h2>
+                            <p>
+                                The Services are not directed to children under 16 (or the higher age required in your jurisdiction). We do not knowingly collect personal information from children.
+                                If you believe a child has provided us data, contact us and we will take appropriate steps to delete it.
+                            </p>
+                        </section>
+
+                        <section style={sectionStyle}>
+                            <h2 style={headingStyle}>9. Changes</h2>
+                            <p>
+                                We may update this Privacy Policy from time to time. We will post the updated policy at this URL and revise the Effective Date.
+                                Material changes may also be communicated in-product or by email where appropriate. Continued use after the Effective Date constitutes acceptance of the updated policy.
                             </p>
                         </section>
 
                         <section style={{ ...sectionStyle, marginBottom: 0 }}>
-                            <h2 style={headingStyle}>9. Contact Us</h2>
-                            <p>
-                                If you have any questions about this Privacy Policy, please contact us:
-                            </p>
+                            <h2 style={headingStyle}>10. Contact</h2>
                             <div style={{ marginTop: '1rem', padding: '1.5rem', background: 'var(--color-surface)', borderRadius: '1rem', border: '1px solid var(--glass-border)' }}>
                                 <p style={{ margin: '0 0 0.5rem 0' }}><strong>Adaven Consulting Inc.</strong></p>
                                 <p style={{ margin: '0 0 0.5rem 0' }}>Attn: Privacy Officer</p>
+                                <p style={{ margin: '0 0 0.5rem 0' }}>Winnipeg, Manitoba, Canada</p>
                                 <p style={{ margin: '0' }}><a href="mailto:privacy@aim.link" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: 600 }}>privacy@aim.link</a></p>
                             </div>
                         </section>
